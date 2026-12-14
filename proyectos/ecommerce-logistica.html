@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puntualidad de entregas y satisfacción del cliente · César Ávila</title>
+<meta name="description" content="Análisis SQL de 96.470 pedidos del marketplace brasileño Olist: dónde se incumple la fecha de entrega y cuánto cuesta en reseñas.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">César Ávila</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../#proyectos">Proyectos</a>
+      <a href="../#perfil">Perfil</a>
+      <a class="btn btn-solid" href="../#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="../#proyectos">Proyectos</a> / Logística y comercio electrónico</p>
+      <h1>Dónde se incumple la fecha de entrega y cuánto cuesta en reseñas</h1>
+      <p class="lede">César Ávila analizó 96.470 pedidos entregados del marketplace brasileño Olist con SQL y estadística, y construyó un tablero para que el área de operaciones vea dónde y cuándo se rompe la promesa de entrega.</p>
+      <dl class="case-meta">
+        <div><dt>Pregunta</dt><dd>¿Dónde se concentran los retrasos y cuánto afectan la calificación?</dd></div>
+        <div><dt>Datos</dt><dd>Olist, 2016-2018, 8 tablas relacionales</dd></div>
+        <div><dt>Herramientas</dt><dd>SQL (DuckDB), Python, SciPy, Plotly</dd></div>
+        <div><dt>Entregables</dt><dd>8 consultas SQL, informe y dashboard</dd></div>
+      </dl>
+      <div class="links">
+        <a class="btn btn-solid" href="../dashboards/logistica/">Abrir el dashboard</a>
+        <a class="btn btn-line" href="https://github.com/ivandiaz25/ecommerce-logistica-brasil" rel="noopener">Ver código en GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="Secciones del caso">
+      <ol>
+        <li><a href="#resumen">Resumen</a></li>
+        <li><a href="#problema">Problema</a></li>
+        <li><a href="#datos">Datos y limpieza</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#recomendaciones">Recomendaciones</a></li>
+        <li><a href="#limitaciones">Limitaciones</a></li>
+      </ol>
+    </nav>
+    <article>
+      <h2 id="resumen">Resumen</h2>
+      <div class="callout"><p>Un pedido que llega tarde recibe una reseña de 1 o 2 estrellas en el 62,9&nbsp;% de los casos. Si llega a tiempo, en el 9,5&nbsp;%. Los retrasos no se reparten de forma pareja: se concentran en la ruta São Paulo → Río de Janeiro, en los estados del Nordeste y en los picos de demanda de noviembre de 2017 y febrero-marzo de 2018.</p></div>
+
+      <h2 id="problema">Problema</h2>
+      <p>En un marketplace, el vendedor despacha y una transportadora entrega, pero la reseña la recibe la plataforma. El área de operaciones necesita saber si los retrasos son un problema general o si están en lugares concretos donde vale la pena intervenir primero.</p>
+      <p>El análisis se organizó alrededor de tres preguntas: cuánto afecta un retraso a la calificación, dónde se concentra el problema (ruta, estado, mes, vendedor) y si una mala primera experiencia se asocia con menos recompra.</p>
+
+      <h2 id="datos">Datos y limpieza</h2>
+      <p>El <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">conjunto público de Olist</a> tiene 99.441 pedidos de 2016 a 2018 repartidos en ocho tablas: pedidos, ítems, pagos, reseñas, clientes, vendedores, productos y traducción de categorías. Se cargaron en DuckDB y se armó una tabla limpia de pedidos entregados.</p>
+      <ul>
+        <li>555 pedidos tenían más de una reseña. Se conservó la más reciente con <code>ROW_NUMBER()</code>.</li>
+        <li>8 pedidos marcados como entregados no tenían fecha de entrega y se excluyeron.</li>
+        <li>610 productos sin categoría se etiquetaron como "sin categoría" para no perder los pedidos.</li>
+        <li>En el 1,3&nbsp;% de los pedidos participa más de un vendedor; se asignó el del ítem de mayor precio.</li>
+      </ul>
+      <p>Las ocho consultas del análisis usan CTEs, funciones de ventana (<code>RANK</code>, <code>LAG</code>, promedios móviles y sumas acumuladas) y agregaciones condicionales. Este es el núcleo de la consulta de tramos de retraso:</p>
+<pre><code>WITH tramos AS (
+  SELECT *, CASE
+      WHEN dias_retraso &lt;= -15 THEN '1. 15+ días antes'
+      WHEN dias_retraso &lt;= -1  THEN '2. 1-14 días antes'
+      WHEN dias_retraso = 0    THEN '3. el día prometido'
+      WHEN dias_retraso &lt;= 3   THEN '4. 1-3 días tarde'
+      ...
+    END AS tramo_retraso
+  FROM pedidos_entregados
+)
+SELECT tramo_retraso, COUNT(*) AS pedidos,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct_pedidos,
+       ROUND(AVG(review_score), 2) AS nota_promedio
+FROM tramos
+GROUP BY tramo_retraso;</code></pre>
+
+      <h2 id="resultados">Resultados</h2>
+      <h3>Un retraso de pocos días basta para dañar la reseña</h3>
+      <figure>
+        <img src="../assets/img/resenas_negativas_por_retraso.png" alt="Barras: reseñas negativas de 9 a 13&nbsp;% cuando el pedido llega a tiempo, 32&nbsp;% con 1 a 3 días de retraso, 68&nbsp;% con 4 a 7 días y 78 a 80&nbsp;% con más de una semana." width="1200" height="630" loading="lazy">
+        <figcaption>Porcentaje de reseñas de 1 o 2 estrellas según la diferencia entre la entrega real y la fecha prometida.</figcaption>
+      </figure>
+      <p>La nota media cae de 4,28 en pedidos puntuales a 2,26 en pedidos tardíos. Como la nota es ordinal, la diferencia se evaluó con la prueba U de Mann-Whitney: p &lt; 0,001 y una correlación biserial por rangos de 0,64, que corresponde a un efecto grande. Llegar antes de lo prometido casi no mejora la nota.</p>
+
+      <h3>El retraso se concentra en rutas y estados concretos</h3>
+      <p>En promedio, Olist promete 24,4 días y entrega en 12,5. Aun con esa holgura, el 6,8&nbsp;% de los pedidos llega tarde. Alagoas (21,4&nbsp;%), Maranhão (17,4&nbsp;%) y Sergipe (15,2&nbsp;%) tienen las tasas más altas; São Paulo, Paraná y Minas Gerais están por debajo del 5&nbsp;%.</p>
+      <table>
+        <thead><tr><th>Ruta (vendedor → cliente)</th><th>Pedidos</th><th>% tardíos</th><th>Pedidos tardíos</th></tr></thead>
+        <tbody>
+          <tr><td>São Paulo → São Paulo</td><td>30.722</td><td>4,6</td><td>1.428</td></tr>
+          <tr><td>São Paulo → Río de Janeiro</td><td>8.154</td><td>14,1</td><td>1.152</td></tr>
+          <tr><td>São Paulo → Minas Gerais</td><td>7.438</td><td>5,3</td><td>393</td></tr>
+          <tr><td>São Paulo → Bahía</td><td>2.307</td><td>12,9</td><td>297</td></tr>
+        </tbody>
+      </table>
+      <p>La ruta São Paulo → Río de Janeiro produce casi tantos pedidos tardíos como São Paulo → São Paulo con la cuarta parte del volumen.</p>
+      <figure>
+        <img src="../assets/img/retraso_por_estado.png" alt="Barras horizontales del porcentaje de pedidos tardíos por estado, de 21,4&nbsp;% en Alagoas a 2,8&nbsp;% en Amazonas." width="1050" height="975" loading="lazy">
+        <figcaption>Estados con al menos 100 pedidos entregados.</figcaption>
+      </figure>
+
+      <h3>Los picos de demanda rompen la promesa</h3>
+      <figure>
+        <img src="../assets/img/tendencia_mensual.png" alt="Línea mensual del porcentaje de pedidos tardíos con picos de 12,4&nbsp;% en noviembre de 2017 y 19&nbsp;% en marzo de 2018." width="1200" height="570" loading="lazy">
+        <figcaption>Pedidos tardíos por mes de compra, enero de 2017 a agosto de 2018.</figcaption>
+      </figure>
+      <p>El porcentaje de pedidos tardíos subió a 12,4&nbsp;% en noviembre de 2017, el mes de Black Friday, y a 14,1&nbsp;% y 19,0&nbsp;% en febrero y marzo de 2018. En el resto del periodo osciló entre 1&nbsp;% y 7,5&nbsp;%.</p>
+
+      <h3>Vendedores: la concentración es sobre todo de volumen</h3>
+      <figure>
+        <img src="../assets/img/pareto_vendedores.png" alt="Curvas acumuladas: el 10&nbsp;% de vendedores con más pedidos tardíos concentra el 74&nbsp;% de los retrasos y el 63&nbsp;% de todos los pedidos." width="1050" height="630" loading="lazy">
+        <figcaption>Si los retrasos siguieran exactamente al volumen, las dos curvas coincidirían.</figcaption>
+      </figure>
+      <p>Una primera lectura sugería que unos pocos vendedores causaban la mayoría de los retrasos: el 10&nbsp;% de ellos explica el 73,9&nbsp;% de los pedidos tardíos. Al cruzarlo con el volumen, ese mismo grupo despacha el 63,3&nbsp;% de todos los pedidos. Lo que sí se ve es que los vendedores grandes tienen una tasa algo mayor (7,9&nbsp;% frente a 4,8&nbsp;% del resto). Entre los 205 vendedores con 100 pedidos o más, la mediana es 5,7&nbsp;% y el percentil 90, 11,5&nbsp;%.</p>
+
+      <h3>Recompra: diferencia pequeña pero consistente</h3>
+      <p>Para comparar en igualdad de condiciones se tomaron solo los primeros pedidos anteriores a febrero de 2018 y una ventana de 180 días. Volvió a comprar el 3,08&nbsp;% de quienes recibieron su primer pedido a tiempo y el 2,26&nbsp;% de quienes lo recibieron tarde (prueba z de proporciones, p = 0,015). Es una asociación, no una prueba de causalidad.</p>
+
+      <h2 id="recomendaciones">Recomendaciones</h2>
+      <ol>
+        <li><strong>Revisar el acuerdo de servicio de la ruta São Paulo → Río de Janeiro.</strong> Es el mayor foco de pedidos tardíos fuera de São Paulo y su tasa triplica la de los envíos dentro de ese estado.</li>
+        <li><strong>Recalcular la fecha prometida para el Nordeste</strong> con la distribución real de tiempos de entrega de cada estado.</li>
+        <li><strong>Planificar capacidad antes de los picos.</strong> Noviembre y el primer trimestre concentraron los peores meses.</li>
+        <li><strong>Seguir la puntualidad de los vendedores</strong> con un indicador y un umbral claro, por ejemplo el percentil 90 (11,5&nbsp;%) entre vendedores con volumen relevante.</li>
+        <li><strong>Avisar al cliente cuando el pedido viene retrasado.</strong> Las reseñas negativas pasan de 13&nbsp;% a 32&nbsp;% con apenas 1 a 3 días de retraso, así que un aviso proactivo es la intervención más barata para probar con un experimento A/B.</li>
+      </ol>
+
+      <h2 id="limitaciones">Limitaciones</h2>
+      <ul>
+        <li>Solo se analizaron pedidos entregados. Los cancelados o perdidos quedan por fuera.</li>
+        <li>Los últimos meses pueden subestimar el retraso porque los pedidos que seguían en tránsito al momento del corte no aparecen.</li>
+        <li>La reseña también depende del producto. El análisis muestra asociación entre retraso y nota, no aísla el efecto causal.</li>
+        <li>Los datos describen la operación de 2016-2018, no la actual.</li>
+      </ul>
+      <div class="links">
+        <a class="btn btn-solid" href="../dashboards/logistica/">Abrir el dashboard</a>
+        <a class="btn btn-line" href="https://github.com/ivandiaz25/ecommerce-logistica-brasil" rel="noopener">Ver código en GitHub</a>
+        <a class="btn btn-line" href="../#proyectos">Volver a los proyectos</a>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="base" style="margin-top:96px;padding-top:28px"><div class="wrap">© 2026 César Iván Ávila Díaz. Datos: Olist, CC BY-NC-SA 4.0.</div></footer>
+</body>
+</html>

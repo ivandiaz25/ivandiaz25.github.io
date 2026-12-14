@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visión por computador para la poza de fusión · César Ávila</title>
+<meta name="description" content="Segmentación de la poza de fusión en manufactura aditiva por arco con una red liviana para CPU, comparada con el modelo del artículo WAAM-ViD.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">César Ávila</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../#proyectos">Proyectos</a>
+      <a href="../#perfil">Perfil</a>
+      <a class="btn btn-solid" href="../#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="../#proyectos">Proyectos</a> / Manufactura aditiva</p>
+      <h1>Medir la poza de fusión sin tarjeta gráfica</h1>
+      <p class="lede">César Ávila entrenó una red de segmentación pequeña que separa la poza de metal fundido del resto de la imagen y la comparó, cuadro por cuadro, con el modelo publicado por la Universidad de Cranfield. La pregunta era práctica: cuánta precisión se pierde con un modelo que corre en un computador industrial común.</p>
+      <dl class="case-meta">
+        <div><dt>Pregunta</dt><dd>¿Se puede segmentar la poza en tiempo real solo con CPU?</dd></div>
+        <div><dt>Datos</dt><dd>WAAM-ViD: 110 videos, 10.722 cuadros anotados</dd></div>
+        <div><dt>Herramientas</dt><dd>Python, PyTorch, OpenCV, ONNX Runtime, Streamlit</dd></div>
+        <div><dt>Entregables</dt><dd>Modelo, comparación con el artículo y app</dd></div>
+      </dl>
+      <div class="links">
+        <a class="btn btn-solid" href="https://poza-fusion-waam.streamlit.app" rel="noopener">Probar la app</a>
+        <a class="btn btn-line" href="https://github.com/ivandiaz25/monitoreo-poza-fusion-waam" rel="noopener">Ver código en GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap case">
+    <nav class="toc" aria-label="Secciones del caso">
+      <ol>
+        <li><a href="#resumen">Resumen</a></li>
+        <li><a href="#problema">Problema</a></li>
+        <li><a href="#datos">Datos</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#recomendaciones">Recomendaciones</a></li>
+        <li><a href="#limitaciones">Limitaciones</a></li>
+      </ol>
+    </nav>
+    <article>
+      <h2 id="resumen">Resumen</h2>
+      <div class="callout"><p>La red liviana alcanza un Dice mediano de 95,2&nbsp;% en 1.650 cuadros de prueba, frente a 95,6&nbsp;% del modelo del artículo, con 20 veces menos parámetros. En un CPU de dos núcleos procesa un cuadro en 14,5 ms; el modelo del artículo tarda 240 ms. Su debilidad quedó medida: con montajes de cámara que no vio en el entrenamiento, el Dice cae a 75,9&nbsp;%.</p></div>
+
+      <h2 id="problema">Problema</h2>
+      <p>En la manufactura aditiva por arco, el tamaño de la poza de metal fundido indica si el cordón se está depositando bien. Una cámara permite vigilarla sin detener el proceso, pero cada imagen hay que convertirla en números (área, largo, ancho) a 25 cuadros por segundo. Un umbral de brillo no basta, porque el arco eléctrico satura la imagen.</p>
+      <p>El artículo de referencia (Kim et al., 2025) usa DeepLabv3-ResNet50, un modelo de 39,6 millones de parámetros pensado para GPU. Muchos talleres no tienen tarjeta gráfica junto a la máquina.</p>
+
+      <h2 id="datos">Datos</h2>
+      <p>WAAM-ViD es un conjunto público de la Universidad de Cranfield (<a href="https://doi.org/10.57996/cran.ceres-2763">doi.org/10.57996/cran.ceres-2763</a>, licencia CC BY-NC-ND 4.0). Tiene 110 videos de deposición con alambre ER70S-6, grabados con una cámara pasiva HDR y otra con iluminación láser, 9.072 cuadros anotados para entrenar y 1.650 para probar.</p>
+      <p>Los metadatos revelan que los videos se grabaron en bloques de diez con la misma calibración de cámara, es decir, en 11 montajes distintos. Dos de los videos de prueba son de montajes que no aparecen en el entrenamiento. Eso permitió medir qué pasa cuando la cámara cambia de posición.</p>
+
+      <h2 id="metodo">Método</h2>
+      <p>Del artículo se mantuvieron la reducción gamma que oscurece el arco, la pérdida Dice + entropía cruzada, los aumentos de datos y el post-proceso que conserva la mayor región conexa. Cambiaron tres cosas:</p>
+      <ul>
+        <li><strong>El modelo:</strong> una U-Net de 1,9 millones de parámetros entrenada desde cero.</li>
+        <li><strong>La validación:</strong> dos videos completos reservados en lugar de cuadros al azar, porque los cuadros vecinos de un video son casi idénticos.</li>
+        <li><strong>La entrega:</strong> el modelo se exportó a ONNX y la app corre sin PyTorch.</li>
+      </ul>
+      <p>Para comparar con justicia, el modelo del artículo se evaluó con los pesos que publicaron los autores, sobre los mismos 1.650 cuadros, con el mismo post-proceso. Su Dice mediano dio 95,6&nbsp;%, en línea con el cercano a 96&nbsp;% que reportan ellos.</p>
+
+      <h2 id="resultados">Resultados</h2>
+      <figure>
+        <img src="../assets/img/comparacion_metodos.png" alt="Barras: Dice mediano de 32,8&nbsp;% para el umbral clásico, 95,6&nbsp;% para DeepLabv3 y 95,2&nbsp;% para la U-Net liviana; tiempo por cuadro de 0,1, 240 y 14,5 ms." width="1500" height="540" loading="lazy">
+        <figcaption>Precisión y velocidad de los tres métodos sobre los mismos cuadros de prueba.</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th></th><th>DeepLabv3 del artículo</th><th>U-Net liviana</th></tr></thead>
+        <tbody>
+          <tr><td>Parámetros</td><td>39,6 M</td><td>1,9 M</td></tr>
+          <tr><td>Dice mediano, montajes vistos</td><td>95,8&nbsp;%</td><td>95,5&nbsp;%</td></tr>
+          <tr><td>Dice mediano, montajes nuevos</td><td>87,7&nbsp;%</td><td>75,9&nbsp;%</td></tr>
+          <tr><td>Error mediano del ancho de la poza</td><td>3,5&nbsp;%</td><td>4,1&nbsp;%</td></tr>
+          <tr><td>Error mediano del largo de la poza</td><td>1,4&nbsp;%</td><td>1,2&nbsp;%</td></tr>
+          <tr><td>Tiempo por cuadro en CPU</td><td>240 ms</td><td>14,5 ms</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <img src="../assets/img/dice_por_video.png" alt="Dice mediano por video de prueba para los tres métodos; la U-Net liviana baja a 74 y 77&nbsp;% en los videos 100 y 110, de montajes nuevos." width="1500" height="570" loading="lazy">
+        <figcaption>Con la cámara pasiva los dos modelos de aprendizaje profundo están a la par. La diferencia aparece en los montajes nuevos de la cámara láser.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/ejemplos_segmentacion.png" alt="Tres cuadros de prueba con la anotación, la máscara de la U-Net liviana y la del modelo del artículo." width="1650" height="1050" loading="lazy">
+        <figcaption>Un cuadro típico de cada video, no el mejor. Imágenes de WAAM-ViD (Kim et al., 2025; Universidad de Cranfield, CC BY-NC-ND 4.0).</figcaption>
+      </figure>
+
+      <h2 id="recomendaciones">Recomendaciones</h2>
+      <ul>
+        <li>Para una celda con montajes de cámara conocidos, la red liviana es suficiente: rinde casi igual que el modelo grande y procesa en vivo sin tarjeta gráfica.</li>
+        <li>Antes de mover la cámara o instalar una nueva, anotar algunas decenas de cuadros de esa posición y reentrenar. Sin ese paso, la precisión cae de forma medible.</li>
+        <li>Descartar los umbrales de brillo para esta tarea: no superan un Dice de 35&nbsp;% con la cámara pasiva y fallan por completo con la láser.</li>
+      </ul>
+
+      <h2 id="limitaciones">Limitaciones</h2>
+      <ul>
+        <li>Las medidas están en píxeles. Pasarlas a milímetros requiere aplicar la calibración de cada cámara.</li>
+        <li>Solo dos videos de prueba son de montajes nuevos: la caída es clara, pero su tamaño exacto es incierto.</li>
+        <li>La pérdida de validación seguía bajando en la última época; con más cómputo el modelo probablemente mejoraría un poco.</li>
+      </ul>
+      <div class="links">
+        <a class="btn btn-solid" href="https://poza-fusion-waam.streamlit.app" rel="noopener">Probar la app</a>
+        <a class="btn btn-line" href="https://github.com/ivandiaz25/monitoreo-poza-fusion-waam" rel="noopener">Ver código en GitHub</a>
+        <a class="btn btn-line" href="../#proyectos">Volver a los proyectos</a>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="base" style="margin-top:96px;padding-top:28px"><div class="wrap">© 2026 César Iván Ávila Díaz. Datos e imágenes: WAAM-ViD, Universidad de Cranfield, CC BY-NC-ND 4.0.</div></footer>
+</body>
+</html>
