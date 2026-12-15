@@ -51,8 +51,8 @@ a:hover{color:var(--petrol-dark);text-decoration-thickness:2px}
 .nav .btn{color:var(--white)}
 
 /* Portada */
-.hero{padding:72px 0 0}
-.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,5.6vw,68px);line-height:1.04;letter-spacing:-.012em;margin:0;max-width:20ch}
+.hero{padding:72px 0 8px}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(36px,5vw,62px);line-height:1.05;letter-spacing:-.012em;margin:0;max-width:22ch}
 .hero .lede{font-size:clamp(18px,1.6vw,20px);color:var(--ink-soft);max-width:var(--measure);margin:24px 0 0}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
@@ -73,6 +73,12 @@ section.block{padding:88px 0 0}
 .block-head h2{font-family:var(--display);font-weight:600;font-size:32px;line-height:1.1;margin:0}
 .block-head p{margin:0;color:var(--ink-soft);max-width:var(--measure)}
 
+/* Recorrido común de los proyectos: es una secuencia real, por eso va numerado */
+.process{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);counter-reset:paso}
+.process li{counter-increment:paso;padding:14px 18px 0 0;font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+.process li strong{display:block;color:var(--ink);font-weight:600;font-size:15.5px}
+.process li strong::before{content:counter(paso) ". ";color:var(--signal)}
+
 /* Lista de proyectos: filas, no tarjetas */
 .projects{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .project{display:grid;grid-template-columns:260px 1fr 360px;gap:32px;padding:36px 0;border-bottom:1px solid var(--rule)}
@@ -82,6 +88,7 @@ section.block{padding:88px 0 0}
 .project h3 a{color:var(--ink);text-decoration:none}
 .project h3 a:hover{color:var(--petrol)}
 .project p{margin:0 0 14px;max-width:62ch}
+.project .answer{font-size:16.5px}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin:18px 0 18px;padding:0}
 .figures div{min-width:0}
 .figures dt{font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--petrol)}
@@ -124,7 +131,47 @@ section.block{padding:88px 0 0}
 footer.base{background:var(--ink);color:#8d999e;font-size:13px;padding:0 0 28px}
 footer.base .wrap{border-top:1px solid #343c41;padding-top:18px}
 
-/* Páginas de caso de estudio */
+/* Páginas de caso: formato corto, un paso por pantalla */
+.case-head{padding:44px 0 40px;border-bottom:2px solid var(--ink)}
+.case-head .sector{font-size:15px;color:var(--ink-soft);margin:0 0 12px}
+.case-head h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,4.4vw,52px);line-height:1.06;margin:0;max-width:24ch}
+.case-head .lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink);max-width:var(--measure);margin:18px 0 0}
+.case-head .figures{max-width:900px;margin:30px 0 26px}
+.case-head .figures dt{font-size:34px}
+.brief{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--rule)}
+.brief h2{font-family:var(--display);font-weight:600;font-size:22px;margin:0}
+.brief p{margin:0 0 10px;max-width:var(--measure)}
+.brief .data{font-size:15px;color:var(--ink-soft)}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:44px 0;border-bottom:1px solid var(--rule)}
+.step .n{font-family:var(--display);font-weight:600;font-size:15px;color:var(--signal);margin:0}
+.step h2{font-family:var(--display);font-weight:600;font-size:27px;line-height:1.1;margin:4px 0 12px}
+.step p{margin:0 0 10px;font-size:16px}
+.step figure{margin:0;border:1px solid var(--rule);background:var(--white);padding:10px;align-self:start}
+.step figure a{display:block}
+.outcome{padding:44px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:260px 1fr;gap:32px}
+.outcome h2{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.1;margin:0}
+.outcome p{font-size:clamp(17px,1.5vw,19.5px);margin:0;max-width:var(--measure)}
+details.tech{border-bottom:1px solid var(--rule)}
+details.tech summary{cursor:pointer;padding:24px 0;font-family:var(--display);font-weight:600;font-size:22px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.tech summary::-webkit-details-marker{display:none}
+details.tech summary::after{content:"Mostrar";font-family:var(--sans);font-weight:500;font-size:14px;color:var(--petrol);border:1px solid var(--petrol);border-radius:6px;padding:6px 12px}
+details.tech[open] summary::after{content:"Ocultar"}
+.tech-body{padding:0 0 32px;max-width:820px}
+.tech-body h3{font-size:17px;margin:24px 0 6px}
+.tech-body h3:first-child{margin-top:0}
+.tech-body p,.tech-body li{max-width:var(--measure);font-size:16px}
+.tech-body table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+.tech-body th,.tech-body td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--rule)}
+.tech-body th{font-weight:600;font-size:14px;color:var(--ink-soft);border-bottom:2px solid var(--ink)}
+.tech-body th:first-child,.tech-body td:first-child{text-align:left}
+.pager{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:32px 0 0;font-size:15.5px}
+.pager a{text-decoration:none;font-weight:500}
+.pager a:hover{text-decoration:underline}
+.pager a:last-child{text-align:right}
+.pager span{display:block;font-size:13.5px;font-weight:400;color:var(--ink-soft)}
+
+/* Páginas de caso de estudio (formato anterior) */
 .case-hero{padding:56px 0 32px;border-bottom:1px solid var(--rule)}
 .crumb{font-size:14px;margin:0 0 20px}
 .case-hero h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,4.6vw,54px);line-height:1.06;margin:0;max-width:22ch}
@@ -163,6 +210,8 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em
   .case{grid-template-columns:1fr}
   .case nav.toc{display:none}
   .case-meta{grid-template-columns:1fr 1fr}
+  .step,.brief,.outcome{grid-template-columns:1fr;gap:16px}
+  .process{grid-template-columns:1fr 1fr;row-gap:8px}
 }
 @media (max-width:640px){
   body{font-size:16px}

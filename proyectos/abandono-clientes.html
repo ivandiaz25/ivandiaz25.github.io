@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abandono de clientes en telecomunicaciones · César Ávila</title>
+<meta name="description" content="Análisis de 7.043 clientes y un modelo de riesgo convertido en una campaña de retención que deja casi cinco veces más que ofrecer el descuento a todos.">
+<meta property="og:title" content="Abandono de clientes en telecomunicaciones · César Ávila">
+<meta property="og:description" content="Análisis de 7.043 clientes y un modelo de riesgo convertido en una campaña de retención que deja casi cinco veces más que ofrecer el descuento a todos.">
+<meta property="og:image" content="https://ivandiaz25.github.io/assets/img/abandono-clientes/03_modelo_captura.png">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">César Ávila</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../#proyectos">Proyectos</a>
+      <a href="../#perfil">Perfil</a>
+      <a href="../#herramientas">Herramientas</a>
+      <a class="btn btn-solid" href="../#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="case-head">
+    <div class="wrap">
+      <p class="crumb"><a href="../#proyectos">Proyectos</a> / Telecomunicaciones</p>
+      <h1>A qué clientes ofrecer un descuento antes de que cancelen</h1>
+      <p class="lede">Una operadora pierde al 26,5 % de sus clientes. César identificó qué perfiles se van, construyó un modelo que estima el riesgo de cada cliente y lo convirtió en una regla de campaña: ofrecer el descuento solo cuando el beneficio esperado supera su costo.</p>
+      <dl class="figures">
+        <div><dt>52,9 %</dt><dd>de los clientes con seis meses o menos se va</dd></div>
+        <div><dt>50 %</dt><dd>de los que se van está en el 20 % de clientes que el modelo marca primero</dd></div>
+        <div><dt>48.310</dt><dd>dólares de beneficio en el grupo de prueba, frente a 9.992 ofreciendo a todos</dd></div>
+      </dl>
+      <p class="tools">Python, pandas, scikit-learn, LightGBM, Streamlit</p>
+      <div class="links">
+          <a class="btn btn-solid" href="https://abandono-clientes.streamlit.app" rel="noopener">Probar la app</a>
+          <a class="btn btn-line" href="https://github.com/ivandiaz25/abandono-clientes-telecom" rel="noopener">Ver código</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="brief">
+      <h2>El problema</h2>
+      <div>
+        <p>El área comercial tiene presupuesto para una campaña de retención. Si ofrece el descuento a todos, regala dinero a clientes que no pensaban irse; si no hace nada, pierde ingresos. Necesita saber a quién llamar.</p>
+        <p class="data">Datos: Telco Customer Churn, publicado por IBM: 7.043 clientes con sus servicios, contrato, método de pago, antigüedad, cargo mensual y si se fueron en el último mes.</p>
+      </div>
+    </section>
+
+    <ol class="steps">
+    <li class="step">
+      <div>
+        <p class="n">Paso 1 de 4</p>
+        <h2>Exploración</h2>
+        <p>Los datos están limpios: sin duplicados y solo 11 clientes nuevos sin cargo acumulado, que se llevaron a cero. El patrón más fuerte es el tiempo: se va el 52,9 % de los clientes con seis meses o menos y apenas el 6,6 % de los que llevan más de cinco años.</p>
+      </div>
+      <figure><a href="../assets/img/abandono-clientes/01_exploracion_antiguedad.png"><img src="../assets/img/abandono-clientes/01_exploracion_antiguedad.png" alt="Exploración: Los datos están limpios: sin duplicados y solo 11 clientes nuevos sin cargo acumulado, que se llevaron a cero" loading="lazy" width="1200" height="570"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 2 de 4</p>
+        <h2>Descriptivo</h2>
+        <p>Al cruzar contrato e internet aparece el segmento crítico: 2.128 clientes mes a mes con fibra óptica, de los que se va el 54,6 %. Con contrato de dos años la tasa no pasa de 7,2 %. Pagar con cheque electrónico también se asocia a más abandono (45,3 %).</p>
+      </div>
+      <figure><a href="../assets/img/abandono-clientes/02_descriptivo_segmentos.png"><img src="../assets/img/abandono-clientes/02_descriptivo_segmentos.png" alt="Descriptivo: Al cruzar contrato e internet aparece el segmento crítico: 2" loading="lazy" width="1200" height="630"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 3 de 4</p>
+        <h2>Modelo predictivo</h2>
+        <p>Se compararon una regresión logística y LightGBM con validación cruzada de cinco pliegues. Empataron (ROC-AUC 0,844 y 0,842) y se eligió la logística porque el equipo comercial puede leer sus coeficientes. En el 25 % de clientes reservado para la prueba, llamar al 20 % de mayor riesgo encuentra a la mitad de los que se van.</p>
+      </div>
+      <figure><a href="../assets/img/abandono-clientes/03_modelo_captura.png"><img src="../assets/img/abandono-clientes/03_modelo_captura.png" alt="Modelo predictivo: Se compararon una regresión logística y LightGBM con validación cruzada de cinco pliegues" loading="lazy" width="1050" height="600"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 4 de 4</p>
+        <h2>Decisión</h2>
+        <p>Con supuestos explícitos (un cliente retenido aporta 12 meses de cargo, la oferta cuesta un mes gratis y convence al 30 % de quienes iban a irse), conviene contactar al 40 % de los clientes. El beneficio es casi cinco veces el de ofrecer a todos y diez veces el de elegir al azar.</p>
+      </div>
+      <figure><a href="../assets/img/abandono-clientes/04_decision_campana.png"><img src="../assets/img/abandono-clientes/04_decision_campana.png" alt="Decisión: Con supuestos explícitos (un cliente retenido aporta 12 meses de cargo, la oferta cuesta un mes gratis y convence al 30 % de quienes iban a irse), conviene contactar al 40 % de los clientes" loading="lazy" width="1200" height="540"></a></figure>
+    </li>
+    </ol>
+
+    <section class="outcome">
+      <h2>Resultado para el negocio</h2>
+      <p>La campaña se dirige a cuatro de cada diez clientes, con prioridad en contratos mes a mes y clientes nuevos. Los supuestos están en el código y se pueden cambiar para recalcular la decisión con las cifras reales de la empresa.</p>
+    </section>
+
+    <details class="tech">
+      <summary>Detalles técnicos</summary>
+      <div class="tech-body">
+<h3>Preparación</h3>
+<p>Variables numéricas estandarizadas (antigüedad, cargo mensual, cargo total) y categóricas con codificación one-hot. Separación estratificada: 75&nbsp;% para desarrollo y 25&nbsp;% (1.761 clientes) para la prueba final, que se usó una sola vez.</p>
+<h3>Comparación de modelos</h3>
+<table><thead><tr><th>Validación cruzada (5 pliegues)</th><th>ROC-AUC</th><th>PR-AUC</th></tr></thead><tbody>
+<tr><td>Regresión logística (elegida)</td><td>0,844</td><td>0,657</td></tr>
+<tr><td>LightGBM</td><td>0,842</td><td>0,658</td></tr>
+</tbody></table>
+<p>En la prueba, la logística obtuvo ROC-AUC de 0,85 y PR-AUC de 0,64, frente a una tasa base de 26,5&nbsp;%. Cuando dos modelos empatan se prefiere el que se puede explicar: los coeficientes muestran que la antigüedad y el contrato de dos años son los factores que más protegen contra el abandono.</p>
+<h3>Regla de la campaña</h3>
+<p>Para cada cliente se calcula el beneficio esperado: probabilidad de irse × 12 meses de cargo × 30&nbsp;% de éxito, menos un mes de cargo por la oferta. Se contacta solo a quien queda con beneficio positivo. El beneficio realizado se mide en el grupo de prueba con lo que de verdad hizo cada cliente.</p>
+<h3>Limitaciones</h3>
+<p>Los datos son una foto de un solo mes: no permiten saber cuándo se va cada cliente ni medir la campaña en el tiempo. Los valores de la campaña son supuestos; lo que el proyecto muestra es el método para decidir.</p>
+</div>
+    </details>
+
+    <nav class="pager" aria-label="Otros proyectos">
+      <a href="ecommerce-logistica.html"><span>Proyecto anterior</span>Entregas tardías y reseñas en Olist</a>
+      <a href="pronostico-ventas.html"><span>Siguiente proyecto</span>Pronóstico de ventas por tienda</a>
+    </nav>
+  </div>
+</main>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2>César está disponible para trabajo remoto como analista o científico de datos.</h2>
+    <p>Atiende procesos de selección en español, portugués e inglés.</p>
+    <div class="channels">
+      <a href="mailto:ci.avila.diaz@gmail.com">ci.avila.diaz@gmail.com</a>
+      <a href="https://github.com/ivandiaz25" rel="noopener">github.com/ivandiaz25</a>
+      <a class="btn btn-solid" href="../cv/CV_Cesar_Avila_Diaz.pdf" download>Descargar hoja de vida (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer class="base"><div class="wrap">© 2026 César Iván Ávila Díaz. Los proyectos usan datos públicos de Olist, IBM, Rossmann (Kaggle), la NASA y la Universidad de Cranfield.</div></footer>
+</body>
+</html>

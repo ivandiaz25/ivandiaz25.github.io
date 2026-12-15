@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronóstico de ventas por tienda · César Ávila</title>
+<meta name="description" content="Un millón de registros diarios, el efecto real de la promoción y un pronóstico por tienda que baja el error de 10,7 % a 8,9 %.">
+<meta property="og:title" content="Pronóstico de ventas por tienda · César Ávila">
+<meta property="og:description" content="Un millón de registros diarios, el efecto real de la promoción y un pronóstico por tienda que baja el error de 10,7 % a 8,9 %.">
+<meta property="og:image" content="https://ivandiaz25.github.io/assets/img/pronostico-ventas/03_modelo_pronostico_cadena.png">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">César Ávila</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../#proyectos">Proyectos</a>
+      <a href="../#perfil">Perfil</a>
+      <a href="../#herramientas">Herramientas</a>
+      <a class="btn btn-solid" href="../#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="case-head">
+    <div class="wrap">
+      <p class="crumb"><a href="../#proyectos">Proyectos</a> / Retail</p>
+      <h1>Cuánto va a vender cada tienda en las próximas seis semanas</h1>
+      <p class="lede">Con dos años y medio de ventas diarias de 1.115 tiendas, César midió el efecto real de las promociones y el calendario y construyó un pronóstico tienda por tienda que se equivoca 17,6 % menos que el promedio reciente que usaría un planificador.</p>
+      <dl class="figures">
+        <div><dt>+39,5 %</dt><dd>de venta en una tienda los días hábiles con promoción</dd></div>
+        <div><dt>8,9 %</dt><dd>de error del pronóstico (WAPE) en seis semanas de prueba, frente a 10,7 % de la línea base</dd></div>
+        <div><dt>77 %</dt><dd>de las tiendas queda con menos de 10 % de error, frente a 46 % antes</dd></div>
+      </dl>
+      <p class="tools">Python, pandas, LightGBM, Matplotlib</p>
+      <div class="links">
+          <a class="btn btn-solid" href="https://github.com/ivandiaz25/pronostico-ventas-retail" rel="noopener">Ver código</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="brief">
+      <h2>El problema</h2>
+      <div>
+        <p>La cadena programa personal, inventario y promociones con semanas de anticipación. Si el pronóstico falla por mucho, unas tiendas quedan con personal de sobra y otras con los estantes vacíos.</p>
+        <p class="data">Datos: Rossmann Store Sales (Kaggle): 1.017.209 registros diarios de enero de 2013 a julio de 2015, con ventas, clientes, promociones, feriados y datos de cada tienda (tipo, surtido y competencia).</p>
+      </div>
+    </section>
+
+    <ol class="steps">
+    <li class="step">
+      <div>
+        <p class="n">Paso 1 de 4</p>
+        <h2>Exploración</h2>
+        <p>El 17 % de los registros son días con la tienda cerrada y 180 tiendas no reportan durante seis meses de 2014. Por ese hueco, la tendencia se mira como venta media por tienda abierta: con el total habría aparecido una caída que no existió. La venta sube cada dos semanas, al ritmo de la promoción, y se dispara en diciembre.</p>
+      </div>
+      <figure><a href="../assets/img/pronostico-ventas/01_exploracion_ventas_semanales.png"><img src="../assets/img/pronostico-ventas/01_exploracion_ventas_semanales.png" alt="Exploración: El 17 % de los registros son días con la tienda cerrada y 180 tiendas no reportan durante seis meses de 2014" loading="lazy" width="1350" height="540"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 2 de 4</p>
+        <h2>Descriptivo</h2>
+        <p>Las promociones solo ocurren de lunes a viernes, así que su efecto se mide comparando días hábiles en la misma tienda. Con promoción, la tienda típica vende 39,5 % más: entran 20 % más clientes y cada uno gasta 15 % más. Diciembre vende 23,8 % por encima del promedio.</p>
+      </div>
+      <figure><a href="../assets/img/pronostico-ventas/02_descriptivo_promocion.png"><img src="../assets/img/pronostico-ventas/02_descriptivo_promocion.png" alt="Descriptivo: Las promociones solo ocurren de lunes a viernes, así que su efecto se mide comparando días hábiles en la misma tienda" loading="lazy" width="1200" height="570"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 3 de 4</p>
+        <h2>Modelo predictivo</h2>
+        <p>Se entrenó hasta el 19 de junio de 2015 y se pronosticaron las seis semanas siguientes, como se haría en la operación. La línea base es el promedio reciente de cada tienda por día y promoción. LightGBM, con calendario, promociones, feriados, competencia e historia de cada tienda, baja el error de 10,7 % a 8,9 %.</p>
+      </div>
+      <figure><a href="../assets/img/pronostico-ventas/03_modelo_pronostico_cadena.png"><img src="../assets/img/pronostico-ventas/03_modelo_pronostico_cadena.png" alt="Modelo predictivo: Se entrenó hasta el 19 de junio de 2015 y se pronosticaron las seis semanas siguientes, como se haría en la operación" loading="lazy" width="1350" height="570"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 4 de 4</p>
+        <h2>Decisión</h2>
+        <p>Para compras centrales, el total de la cadena en las seis semanas se equivoca en 0,2 %. Para programar personal, tres de cada cuatro tiendas quedan con menos de 10 % de error; la lista de las que superan ese nivel sirve para revisarlas a mano.</p>
+      </div>
+      <figure><a href="../assets/img/pronostico-ventas/04_decision_error_tiendas.png"><img src="../assets/img/pronostico-ventas/04_decision_error_tiendas.png" alt="Decisión: Para compras centrales, el total de la cadena en las seis semanas se equivoca en 0,2 %" loading="lazy" width="1200" height="540"></a></figure>
+    </li>
+    </ol>
+
+    <section class="outcome">
+      <h2>Resultado para el negocio</h2>
+      <p>Un pronóstico diario por tienda con 8,9 % de error, listo para alimentar la programación de turnos e inventario, y una medición del efecto de la promoción que sirve para planear las siguientes.</p>
+    </section>
+
+    <details class="tech">
+      <summary>Detalles técnicos</summary>
+      <div class="tech-body">
+<h3>Validación sin mirar el futuro</h3>
+<p>Entrenamiento del 1 de enero de 2013 al 19 de junio de 2015 (804.056 filas) y prueba del 20 de junio al 31 de julio de 2015 (40.282 filas de tiendas abiertas). Los promedios históricos de cada tienda se calcularon solo con el periodo de entrenamiento. La parada temprana usó las últimas seis semanas del entrenamiento, no las de prueba.</p>
+<h3>Métricas</h3>
+<table><thead><tr><th>Seis semanas de prueba</th><th>WAPE</th><th>RMSPE</th></tr></thead><tbody>
+<tr><td>Línea base (promedio de 91 días por tienda, día y promoción)</td><td>10,7&nbsp;%</td><td>15,2&nbsp;%</td></tr>
+<tr><td>LightGBM sobre el logaritmo de la venta</td><td>8,9&nbsp;%</td><td>13,1&nbsp;%</td></tr>
+</tbody></table>
+<p>WAPE es la suma de errores absolutos dividida por la venta total: de cada 100 euros vendidos, el pronóstico se equivoca en 8,9. RMSPE es la métrica de la competencia original. El error diario del total de la cadena es 4,6&nbsp;%.</p>
+<h3>Qué pesa en el modelo</h3>
+<p>La venta media histórica de la tienda para ese día de la semana aporta el 56&nbsp;% de la ganancia, la venta media general de la tienda el 15&nbsp;% y la promoción el 11&nbsp;%. El modelo usa 1.311 árboles.</p>
+<h3>Limitaciones</h3>
+<p>No hay datos de clima ni de eventos locales, que explican parte del error en tiendas puntuales. Las 180 tiendas con hueco en 2014 tienen menos historia para calcular sus promedios.</p>
+</div>
+    </details>
+
+    <nav class="pager" aria-label="Otros proyectos">
+      <a href="abandono-clientes.html"><span>Proyecto anterior</span>Abandono de clientes en telecomunicaciones</a>
+      <a href="mantenimiento-predictivo.html"><span>Siguiente proyecto</span>Mantenimiento predictivo de motores</a>
+    </nav>
+  </div>
+</main>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2>César está disponible para trabajo remoto como analista o científico de datos.</h2>
+    <p>Atiende procesos de selección en español, portugués e inglés.</p>
+    <div class="channels">
+      <a href="mailto:ci.avila.diaz@gmail.com">ci.avila.diaz@gmail.com</a>
+      <a href="https://github.com/ivandiaz25" rel="noopener">github.com/ivandiaz25</a>
+      <a class="btn btn-solid" href="../cv/CV_Cesar_Avila_Diaz.pdf" download>Descargar hoja de vida (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer class="base"><div class="wrap">© 2026 César Iván Ávila Díaz. Los proyectos usan datos públicos de Olist, IBM, Rossmann (Kaggle), la NASA y la Universidad de Cranfield.</div></footer>
+</body>
+</html>

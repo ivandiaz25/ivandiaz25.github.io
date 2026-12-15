@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mantenimiento predictivo de motores turbofan · César Ávila</title>
-<meta name="description" content="Modelo de vida útil remanente y alerta de mantenimiento con datos NASA C-MAPSS, validación agrupada por motor y umbral elegido por costo.">
+<title>Mantenimiento predictivo de motores · César Ávila</title>
+<meta name="description" content="Estimación de la vida remanente a partir de 21 sensores y una alerta de mantenimiento con umbral de costo, probadas en los motores de prueba oficiales.">
+<meta property="og:title" content="Mantenimiento predictivo de motores · César Ávila">
+<meta property="og:description" content="Estimación de la vida remanente a partir de 21 sensores y una alerta de mantenimiento con umbral de costo, probadas en los motores de prueba oficiales.">
+<meta property="og:image" content="https://ivandiaz25.github.io/assets/img/mantenimiento-predictivo/prediccion_vs_real.png">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/estilos.css">
 </head>
@@ -16,124 +20,125 @@
     <nav class="nav" aria-label="Principal">
       <a href="../#proyectos">Proyectos</a>
       <a href="../#perfil">Perfil</a>
+      <a href="../#herramientas">Herramientas</a>
       <a class="btn btn-solid" href="../#contacto">Contacto</a>
     </nav>
   </div>
 </header>
 
 <main id="contenido">
-  <section class="case-hero">
+  <section class="case-head">
     <div class="wrap">
       <p class="crumb"><a href="../#proyectos">Proyectos</a> / Mantenimiento industrial</p>
-      <h1>Cuántos ciclos le quedan a un motor antes de fallar</h1>
-      <p class="lede">César Ávila construyó un modelo que estima la vida útil remanente de motores turbofan a partir de sus sensores y una alerta que avisa cuándo intervenir. La evaluación se hizo sobre el conjunto de prueba oficial de la NASA, que el modelo no vio durante el desarrollo.</p>
-      <dl class="case-meta">
-        <div><dt>Pregunta</dt><dd>¿Cuánto le queda a cada motor y cuándo hay que pararlo?</dd></div>
-        <div><dt>Datos</dt><dd>NASA C-MAPSS, subconjuntos FD001 y FD003</dd></div>
-        <div><dt>Herramientas</dt><dd>Python, scikit-learn, LightGBM, Streamlit</dd></div>
-        <div><dt>Entregables</dt><dd>Modelo, informe y app interactiva</dd></div>
+      <h1>Cuándo parar un motor antes de que falle</h1>
+      <p class="lede">Con los sensores de 200 motores simulados por la NASA, César construyó un modelo que estima cuántos ciclos le quedan a cada motor y una alerta que avisa cuándo intervenir. El umbral de la alerta se fijó con el costo de cada tipo de error, no con el 0,5 que trae el algoritmo.</p>
+      <dl class="figures">
+        <div><dt>14,2</dt><dd>ciclos de error (RMSE) en los 100 motores de prueba de FD001</dd></div>
+        <div><dt>45 de 45</dt><dd>motores a 30 ciclos o menos de fallar detectados, con 9 falsas alarmas en 200</dd></div>
+        <div><dt>4,1</dt><dd>ciclos de error medio cuando el motor está a punto de fallar</dd></div>
       </dl>
+      <p class="tools">Python, pandas, scikit-learn, LightGBM, Streamlit</p>
       <div class="links">
-        <a class="btn btn-solid" href="https://mantenimiento-turbofan.streamlit.app" rel="noopener">Probar la app</a>
-        <a class="btn btn-line" href="https://github.com/ivandiaz25/mantenimiento-predictivo-turbofan" rel="noopener">Ver código en GitHub</a>
+          <a class="btn btn-solid" href="https://mantenimiento-turbofan.streamlit.app" rel="noopener">Probar la app</a>
+          <a class="btn btn-line" href="https://github.com/ivandiaz25/mantenimiento-predictivo-turbofan" rel="noopener">Ver código</a>
       </div>
     </div>
   </section>
 
-  <div class="wrap case">
-    <nav class="toc" aria-label="Secciones del caso">
-      <ol>
-        <li><a href="#resumen">Resumen</a></li>
-        <li><a href="#problema">Problema</a></li>
-        <li><a href="#datos">Datos</a></li>
-        <li><a href="#metodo">Método</a></li>
-        <li><a href="#resultados">Resultados</a></li>
-        <li><a href="#recomendaciones">Recomendaciones</a></li>
-        <li><a href="#limitaciones">Limitaciones</a></li>
-      </ol>
-    </nav>
-    <article>
-      <h2 id="resumen">Resumen</h2>
-      <div class="callout"><p>En los 100 motores de prueba de FD001 el modelo se equivoca en promedio 10,5 ciclos (RMSE de 14,2), un 32&nbsp;% menos que el modelo de referencia en validación cruzada. La alerta de mantenimiento detectó a los 25 motores que estaban a 30 ciclos o menos de fallar, con 4 inspecciones adelantadas. En FD003, con dos modos de falla, detectó los 20 motores próximos a fallar con 5 falsas alarmas.</p></div>
-
-      <h2 id="problema">Problema</h2>
-      <p>Reparar un motor cuando falla es caro y peligroso. Intervenirlo por calendario desperdicia vida útil de piezas que todavía están sanas. El mantenimiento predictivo usa los datos de los sensores para estimar cuánto le queda a cada motor y programar la intervención en el momento justo.</p>
-      <p>El proyecto separa dos decisiones. Planificar repuestos y talleres necesita un número: cuántos ciclos le quedan (regresión). Decidir si se para el motor necesita un sí o un no: ¿fallará en 30 ciclos o menos? (clasificación).</p>
-
-      <h2 id="datos">Datos</h2>
-      <p>C-MAPSS es un conjunto de simulaciones de motores turbofan publicado por el centro de pronóstico de la NASA (<a href="https://catalog.data.gov/dataset/cmapss-jet-engine-simulated-data">catálogo de data.gov</a>; Saxena et al., 2008). Cada motor arranca con un desgaste inicial distinto y opera hasta fallar. Se registran 3 ajustes de operación y 21 sensores por ciclo.</p>
-      <p>Se usaron dos subconjuntos con 100 motores de entrenamiento y 100 de prueba cada uno: FD001, con un modo de falla en el compresor de alta presión, y FD003, que suma un segundo modo en el fan. En prueba la serie se corta antes de la falla y la NASA entrega aparte la vida remanente real.</p>
-      <figure>
-        <img src="../assets/img/degradacion_sensores.png" alt="Cuatro paneles de sensores de 100 motores que se mantienen estables y cambian de forma sostenida en los últimos cien ciclos antes de la falla." width="1350" height="840" loading="lazy">
-        <figcaption>Cada línea azul es un motor; la naranja es la mediana de la flota. La señal de degradación aparece en los últimos 100 ciclos aproximadamente.</figcaption>
-      </figure>
-
-      <h2 id="metodo">Método</h2>
-      <h3>Etiqueta y variables</h3>
-      <p>La vida remanente se recortó en 125 ciclos: al principio de su vida el motor está sano y los sensores no permiten distinguir si le quedan 250 o 300 ciclos. Para cada sensor se calcularon medias, desviaciones y pendientes en ventanas de 5, 10 y 20 ciclos, siempre con datos pasados del mismo motor. Los sensores casi constantes se descartaron usando solo el conjunto de entrenamiento.</p>
-      <h3>Validación agrupada por motor</h3>
-      <p>Repartir filas al azar haría que los ciclos de un mismo motor quedaran en entrenamiento y en validación a la vez, y el error medido saldría artificialmente bajo. Se usó validación cruzada de 5 particiones agrupadas por motor, y el conjunto de prueba de la NASA se tocó una sola vez, al final.</p>
-      <table>
-        <thead><tr><th>Modelo (RMSE en validación, ciclos)</th><th>FD001</th><th>FD003</th></tr></thead>
-        <tbody>
-          <tr><td>Ridge con la lectura actual (referencia)</td><td>21,68</td><td>19,67</td></tr>
-          <tr><td>Random Forest</td><td>15,78</td><td>13,99</td></tr>
-          <tr><td>LightGBM</td><td>15,07</td><td>14,12</td></tr>
-          <tr><td>LightGBM ajustado</td><td>14,68</td><td>13,71</td></tr>
-        </tbody>
-      </table>
-      <h3>Una alerta con umbral de negocio</h3>
-      <p>El clasificador entregaba probabilidades sobreconfiadas: cuando decía 0,4&nbsp;%, en realidad fallaba el 12,7&nbsp;% de esos casos. Se calibraron con regresión isotónica sobre predicciones fuera de muestra. Después se eligió el umbral que minimiza el costo bajo un supuesto explícito: dejar pasar una falla cuesta 10 veces más que adelantar una inspección.</p>
-      <figure>
-        <img src="../assets/img/curva_costo_umbral.png" alt="Curva de costo relativo según el umbral de probabilidad, con el mínimo marcado en 0,09." width="1125" height="540" loading="lazy">
-        <figcaption>Con probabilidades calibradas, la teoría de decisión predice un umbral óptimo de 1/11 ≈ 0,091. En FD001 la búsqueda dio 0,09. En FD003 cualquier valor entre 0,02 y 0,09 produce la misma decisión.</figcaption>
-      </figure>
-
-      <h2 id="resultados">Resultados</h2>
-      <figure>
-        <img src="../assets/img/prediccion_vs_real.png" alt="Dispersión de RUL predicha contra RUL real en los dos subconjuntos de prueba, con los puntos cerca de la diagonal." width="1350" height="645" loading="lazy">
-        <figcaption>Cada punto es un motor del conjunto de prueba oficial. La línea punteada marca la predicción perfecta.</figcaption>
-      </figure>
-      <table>
-        <thead><tr><th>Conjunto de prueba oficial</th><th>FD001</th><th>FD003</th></tr></thead>
-        <tbody>
-          <tr><td>RMSE (ciclos)</td><td>14,17</td><td>14,85</td></tr>
-          <tr><td>MAE (ciclos)</td><td>10,48</td><td>10,39</td></tr>
-          <tr><td>Puntaje PHM08</td><td>330</td><td>467</td></tr>
-          <tr><td>Motores a 30 ciclos o menos de fallar</td><td>25</td><td>20</td></tr>
-          <tr><td>Detectados por la alerta</td><td>25</td><td>20</td></tr>
-          <tr><td>Falsas alarmas</td><td>4</td><td>5</td></tr>
-        </tbody>
-      </table>
-      <p>El puntaje PHM08 es la métrica de la competencia de pronóstico de 2008 y castiga más una predicción tardía que una temprana, porque en mantenimiento llegar tarde es lo costoso.</p>
-      <p>El modelo es más preciso justo donde importa. En los motores a 30 ciclos o menos de fallar, el error absoluto medio es de 4,1 ciclos en FD001 y 5,6 en FD003, frente a 10 a 15 ciclos en el resto.</p>
-      <figure>
-        <img src="../assets/img/importancia_sensores.png" alt="Barras horizontales con el aporte de cada sensor al modelo." width="1200" height="630" loading="lazy">
-        <figcaption>Aporte de cada sensor al modelo, sumando todas las variables derivadas de él.</figcaption>
-      </figure>
-
-      <h2 id="recomendaciones">Recomendaciones</h2>
-      <ul>
-        <li>Usar la estimación de vida remanente para planificar repuestos y turnos de taller: el error típico de 10 a 15 ciclos da margen para organizar la intervención.</li>
-        <li>Llevar a la operación la alerta, no la probabilidad cruda. Es la pieza que traduce el modelo en una decisión.</li>
-        <li>Acordar la relación de costo con el área de mantenimiento antes de desplegar. Si es 5:1 o 20:1, el umbral cambia y se recalcula desde la configuración en segundos.</li>
-      </ul>
-
-      <h2 id="limitaciones">Limitaciones</h2>
-      <ul>
-        <li>C-MAPSS es una simulación. Una flota real trae sensores dañados, mantenimientos intermedios y ruido que aquí no aparecen.</li>
-        <li>Se trabajaron solo los subconjuntos con una condición de operación; FD002 y FD004 exigen normalizar por régimen.</li>
-        <li>La relación de costo 10:1 es un supuesto de trabajo, no un dato de la industria.</li>
-        <li>La evaluación oficial usa el último ciclo de cada motor: son 100 observaciones por subconjunto.</li>
-      </ul>
-      <div class="links">
-        <a class="btn btn-solid" href="https://mantenimiento-turbofan.streamlit.app" rel="noopener">Probar la app</a>
-        <a class="btn btn-line" href="https://github.com/ivandiaz25/mantenimiento-predictivo-turbofan" rel="noopener">Ver código en GitHub</a>
-        <a class="btn btn-line" href="../#proyectos">Volver a los proyectos</a>
+  <div class="wrap">
+    <section class="brief">
+      <h2>El problema</h2>
+      <div>
+        <p>Reparar un motor cuando falla es caro y peligroso, e intervenirlo por calendario desperdicia piezas sanas. Mantenimiento necesita dos respuestas: cuántos ciclos le quedan a cada motor, para planear repuestos, y si hay que pararlo ya.</p>
+        <p class="data">Datos: NASA C-MAPSS, subconjuntos FD001 y FD003: 100 motores de entrenamiento y 100 de prueba en cada uno, con 21 sensores registrados en cada ciclo hasta la falla.</p>
       </div>
-    </article>
+    </section>
+
+    <ol class="steps">
+    <li class="step">
+      <div>
+        <p class="n">Paso 1 de 4</p>
+        <h2>Exploración</h2>
+        <p>Los sensores se mantienen estables la mayor parte de la vida del motor y cambian de forma sostenida en los últimos 100 ciclos. Antes de eso un motor sano no se distingue de otro, por eso la vida remanente se recortó en 125 ciclos.</p>
+      </div>
+      <figure><a href="../assets/img/mantenimiento-predictivo/degradacion_sensores.png"><img src="../assets/img/mantenimiento-predictivo/degradacion_sensores.png" alt="Exploración: Los sensores se mantienen estables la mayor parte de la vida del motor y cambian de forma sostenida en los últimos 100 ciclos" loading="lazy" width="1350" height="840"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 2 de 4</p>
+        <h2>Descriptivo</h2>
+        <p>Los motores duran entre 128 y 362 ciclos: un plan por calendario fallaría con unos y desperdiciaría otros. De los 21 sensores, 12 siguen el desgaste (correlación de 0,57 a 0,72 con los ciclos restantes) y 6 no varían nunca, así que se descartaron.</p>
+      </div>
+      <figure><a href="../assets/img/mantenimiento-predictivo/descriptivo_vida_sensores.png"><img src="../assets/img/mantenimiento-predictivo/descriptivo_vida_sensores.png" alt="Descriptivo: Los motores duran entre 128 y 362 ciclos: un plan por calendario fallaría con unos y desperdiciaría otros" loading="lazy" width="1500" height="630"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 3 de 4</p>
+        <h2>Modelo predictivo</h2>
+        <p>Se compararon cuatro modelos con validación cruzada agrupada por motor, para que un mismo motor no quedara en entrenamiento y validación a la vez. LightGBM ajustado bajó el error de 21,7 a 14,7 ciclos frente a una regresión lineal. En la prueba oficial, usada una sola vez, el RMSE fue 14,2 ciclos en FD001 y 14,9 en FD003.</p>
+      </div>
+      <figure><a href="../assets/img/mantenimiento-predictivo/prediccion_vs_real.png"><img src="../assets/img/mantenimiento-predictivo/prediccion_vs_real.png" alt="Modelo predictivo: Se compararon cuatro modelos con validación cruzada agrupada por motor, para que un mismo motor no quedara en entrenamiento y validación a la vez" loading="lazy" width="1350" height="645"></a></figure>
+    </li>
+    <li class="step">
+      <div>
+        <p class="n">Paso 4 de 4</p>
+        <h2>Decisión</h2>
+        <p>Las probabilidades del clasificador se calibraron y el umbral se eligió suponiendo que dejar pasar una falla cuesta diez veces más que adelantar una inspección. El óptimo quedó en 0,09, casi igual al 1/11 que predice la teoría de decisión. La alerta detectó los 45 motores próximos a fallar con 9 inspecciones adelantadas.</p>
+      </div>
+      <figure><a href="../assets/img/mantenimiento-predictivo/curva_costo_umbral.png"><img src="../assets/img/mantenimiento-predictivo/curva_costo_umbral.png" alt="Decisión: Las probabilidades del clasificador se calibraron y el umbral se eligió suponiendo que dejar pasar una falla cuesta diez veces más que adelantar una inspección" loading="lazy" width="1125" height="540"></a></figure>
+    </li>
+    </ol>
+
+    <section class="outcome">
+      <h2>Resultado para el negocio</h2>
+      <p>Mantenimiento recibe dos salidas: los ciclos restantes para planear repuestos y turnos, y una alerta de sí o no para parar el motor. Si la relación de costos cambia, el umbral se recalcula en segundos.</p>
+    </section>
+
+    <details class="tech">
+      <summary>Detalles técnicos</summary>
+      <div class="tech-body">
+<h3>Variables</h3>
+<p>Para cada sensor útil se calcularon medias, desviaciones y pendientes en ventanas de 5, 10 y 20 ciclos, siempre con datos pasados del mismo motor (166 variables en FD001 y 177 en FD003).</p>
+<h3>Comparación de modelos</h3>
+<table><thead><tr><th>RMSE en validación agrupada (ciclos)</th><th>FD001</th><th>FD003</th></tr></thead><tbody>
+<tr><td>Ridge (referencia)</td><td>21,68</td><td>19,67</td></tr>
+<tr><td>Random Forest</td><td>15,78</td><td>13,99</td></tr>
+<tr><td>LightGBM</td><td>15,07</td><td>14,12</td></tr>
+<tr><td>LightGBM ajustado</td><td>14,68</td><td>13,71</td></tr>
+</tbody></table>
+<h3>Prueba oficial</h3>
+<table><thead><tr><th>100 motores por subconjunto</th><th>FD001</th><th>FD003</th></tr></thead><tbody>
+<tr><td>RMSE (ciclos)</td><td>14,17</td><td>14,85</td></tr>
+<tr><td>MAE (ciclos)</td><td>10,48</td><td>10,39</td></tr>
+<tr><td>Puntaje PHM08</td><td>330</td><td>467</td></tr>
+<tr><td>Motores próximos a fallar / detectados</td><td>25 / 25</td><td>20 / 20</td></tr>
+<tr><td>Falsas alarmas</td><td>4</td><td>5</td></tr>
+</tbody></table>
+<h3>Calibración</h3>
+<p>El clasificador daba probabilidades sobreconfiadas: cuando decía 0,4&nbsp;%, fallaba el 12,7&nbsp;% de esos casos. Se calibraron con regresión isotónica sobre predicciones fuera de muestra antes de elegir el umbral.</p>
+<h3>Limitaciones</h3>
+<p>C-MAPSS es una simulación: una flota real trae sensores dañados y mantenimientos intermedios. La relación de costos 10:1 es un supuesto de trabajo que debe acordarse con el área de mantenimiento.</p>
+</div>
+    </details>
+
+    <nav class="pager" aria-label="Otros proyectos">
+      <a href="pronostico-ventas.html"><span>Proyecto anterior</span>Pronóstico de ventas por tienda</a>
+      <a href="vision-poza-fusion.html"><span>Siguiente proyecto</span>Visión por computador para la poza de fusión</a>
+    </nav>
   </div>
 </main>
-<footer class="base" style="margin-top:96px;padding-top:28px"><div class="wrap">© 2026 César Iván Ávila Díaz. Datos: NASA Prognostics Center of Excellence, dominio público.</div></footer>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2>César está disponible para trabajo remoto como analista o científico de datos.</h2>
+    <p>Atiende procesos de selección en español, portugués e inglés.</p>
+    <div class="channels">
+      <a href="mailto:ci.avila.diaz@gmail.com">ci.avila.diaz@gmail.com</a>
+      <a href="https://github.com/ivandiaz25" rel="noopener">github.com/ivandiaz25</a>
+      <a class="btn btn-solid" href="../cv/CV_Cesar_Avila_Diaz.pdf" download>Descargar hoja de vida (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer class="base"><div class="wrap">© 2026 César Iván Ávila Díaz. Los proyectos usan datos públicos de Olist, IBM, Rossmann (Kaggle), la NASA y la Universidad de Cranfield.</div></footer>
 </body>
 </html>
