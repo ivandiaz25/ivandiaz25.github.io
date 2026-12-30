@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riesgo de abandono universitario · César Ávila</title>
+<meta name="description" content="Con siete datos del primer semestre, el modelo acierta en el 88 % de los estudiantes y detecta a 87 de cada 100 que abandonan. Así la universidad sabe a quién ofrecer tutoría cuando todavía hay tiempo.">
+<meta name="author" content="César Iván Ávila Díaz">
+<meta name="theme-color" content="#0f5560">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<link rel="canonical" href="https://ivandiaz25.github.io/proyectos/abandono-universitario.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://ivandiaz25.github.io/proyectos/abandono-universitario.html">
+<meta property="og:title" content="Riesgo de abandono universitario · César Ávila">
+<meta property="og:description" content="Con siete datos del primer semestre, el modelo acierta en el 88 % de los estudiantes y detecta a 87 de cada 100 que abandonan. Así la universidad sabe a quién ofrecer tutoría cuando todavía hay tiempo.">
+<meta property="og:image" content="https://ivandiaz25.github.io/assets/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">César Ávila<span>Análisis y ciencia de datos</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#experiencia">Experiencia</a>
+      <a href="../index.html#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://github.com/ivandiaz25" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="case-head" style="--ancho:13.41">
+    <div class="wrap">
+      <p class="crumb"><a href="../index.html#proyectos">Proyectos</a> / Educación superior · Clasificación</p>
+      <h1 class="titulo"><span>Qué estudiantes están en riesgo</span> <span>de abandonar la universidad</span></h1>
+      <p class="lede">En una universidad de Portugal, cuatro de cada diez estudiantes con un desenlace abandonaron la carrera en lugar de graduarse. Se desarrolló un modelo de clasificación que avisa quién está en riesgo apenas termina el primer semestre, y un dashboard para entender quiénes se van.</p>
+      <div class="links">
+          <a class="btn btn-solid" href="../apps/abandono-universitario/index.html">Probar el simulador</a>
+          <a class="btn btn-line" href="../dashboards/abandono-universitario/index.html">Abrir el dashboard</a>
+          <a class="btn btn-line" href="https://github.com/ivandiaz25/riesgo-abandono-universitario" rel="noopener">Ver código y notebook</a>
+      </div>
+      <dl class="figures">
+        <div><dt>88 %</dt><dd>de aciertos (accuracy) en 696 estudiantes de prueba, con 5 modelos comparados</dd></div>
+        <div><dt>87 de 100</dt><dd>estudiantes que abandonan son detectados al terminar el primer semestre</dd></div>
+        <div><dt>74 %</dt><dd>de los abandonos se cubre dando tutoría solo al 30 % de los estudiantes</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="en-resumen" aria-label="En resumen">
+      <div><h2>Problema</h2><p>Las tutorías y los apoyos económicos son limitados y suelen llegar tarde. Sin una alerta, la universidad se entera de que un estudiante estaba en riesgo cuando ya se fue.</p></div>
+      <div><h2>Qué se implementó</h2><p>Análisis exploratorio, preparación con pipelines sin fuga de información y cinco modelos de clasificación con búsqueda de hiperparámetros y validación cruzada. Variable objetivo: si el estudiante abandonó o se graduó. Dashboard en Plotly y simulador web.</p></div>
+      <div><h2>Resultado</h2><p>LightGBM: accuracy de 88 %, precisión de 83 %, recall de 87 %, F1 de 85 % y ROC-AUC de 0,94 en 696 estudiantes de prueba.</p></div>
+      <div><h2>Impacto</h2><p>Si solo hay cupo para acompañar al 30 % de los estudiantes, empezar por los de mayor riesgo llega al 74 % de quienes abandonarían.</p></div>
+    </section>
+    <div class="datos-fuente">
+      <p><strong>Datos.</strong> 4.424 estudiantes de 17 carreras de una universidad de Portugal que ingresaron entre 2008 y 2018. El modelo usa siete datos: carrera, edad, beca, nota de admisión, materias inscritas, materias aprobadas y nota promedio del primer semestre.</p>
+      <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>SHAP</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>Jupyter</li><li>JavaScript</li></ul>
+    </div>
+
+    <div class="caso">
+      <div>
+        <ol class="steps">
+      <li class="step ancho" id="paso-1">
+        <p class="n">Paso 1 de 12</p>
+        <h2>Quién abandona</h2>
+        <p>El primer semestre lo dice casi todo. De quienes aprobaron seis o más materias abandona el 12 %; de quienes aprobaron una o dos, el 96 %. También pesan la edad (24 % de abandono entre quienes empiezan antes de los 20 años y 63 % entre los 23 y los 30), la beca (13 % con beca y 48 % sin ella) y la carrera (del 18 % en Enfermería al 87 % en Ingeniería informática).</p>
+        <figure><a href="../assets/img/abandono-universitario/04_quien_abandona.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/04_quien_abandona.png" alt="Quién abandona" loading="lazy" width="1950" height="840"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-2">
+        <p class="n">Paso 2 de 12</p>
+        <h2>Preparación sin fuga de información</h2>
+        <p>El modelo solo usa datos que la universidad ya tiene al cerrar el primer semestre. Las notas del segundo semestre quedaron fuera porque llegarían tarde. También las deudas y la matrícula al día: no se sabe en qué fecha se registraron y quien ya se fue deja de pagar, así que podrían delatar la respuesta. El género, la nacionalidad y los datos de los padres no se usan para calificar a una persona.</p>
+        <p>Las materias aprobadas entran como proporción de las inscritas, para comparar a quien inscribió cinco con quien inscribió ocho. El escalado y el one-hot van dentro de un <code>Pipeline</code>, así que se ajustan en cada pliegue sin ver los datos de validación.</p>
+        <figure><a href="../assets/img/abandono-universitario/02_senal_por_variable.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/02_senal_por_variable.png" alt="Preparación sin fuga de información" loading="lazy" width="1380" height="750"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-3">
+        <p class="n">Paso 3 de 12</p>
+        <h2>Dashboard de análisis</h2>
+        <p>El tablero filtra por carrera, edad, beca y jornada, y muestra la tasa de abandono según las materias aprobadas, la nota promedio, la carrera, la edad y la beca. Al final incluye el panel del modelo: comparación de los cinco modelos y riesgo estimado frente a lo que pasó con cada estudiante de prueba.</p>
+        <figure><a href="../dashboards/abandono-universitario/index.html" title="Abrir la herramienta"><img src="../assets/img/abandono-universitario/dashboard_abandono.png" alt="Dashboard de análisis" loading="lazy" width="1280" height="1160"></a></figure>
+        <div class="links">          <a class="btn btn-solid" href="../dashboards/abandono-universitario/index.html">Abrir el dashboard</a></div>
+      </li>
+      <li class="step ancho" id="paso-4">
+        <p class="n">Paso 4 de 12</p>
+        <h2>Cinco modelos de clasificación</h2>
+        <p>Variable objetivo: <strong>si el estudiante abandonó o se graduó</strong>. Se separó el 20 % de los estudiantes (696) como prueba final, con la misma proporción de abandono. Con el resto, cada modelo buscó sus hiperparámetros con <code>GridSearchCV</code> o <code>RandomizedSearchCV</code> y validación cruzada de cinco pliegues, y se eligió el de mayor ROC-AUC en validación. La prueba no intervino en esa elección.</p>
+        <p>Cuatro modelos quedan prácticamente empatados (ROC-AUC de prueba entre 0,941 y 0,943). Un bootstrap pareado (1.000 remuestreos) confirma que solo KNN es peor de verdad. Se eligió <strong>LightGBM</strong>, que tuvo el mejor resultado en validación cruzada.</p>
+        
+        <div class="tabla-modelos"><table><thead><tr><th>Modelo</th><th>Accuracy</th><th>Precisión</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>ROC-AUC validación cruzada</th></tr></thead><tbody>
+<tr><td>LightGBM (elegido)</td><td>88,4&nbsp;%</td><td>83,3&nbsp;%</td><td>87,4&nbsp;%</td><td>85,3&nbsp;%</td><td>0,943</td><td>0,928</td></tr>
+<tr><td>Gradient boosting</td><td>88,4&nbsp;%</td><td>83,6&nbsp;%</td><td>87,0&nbsp;%</td><td>85,2&nbsp;%</td><td>0,941</td><td>0,927</td></tr>
+<tr><td>Random forest</td><td>89,1&nbsp;%</td><td>87,0&nbsp;%</td><td>84,4&nbsp;%</td><td>85,7&nbsp;%</td><td>0,942</td><td>0,925</td></tr>
+<tr><td>Regresión logística</td><td>88,1&nbsp;%</td><td>83,0&nbsp;%</td><td>87,0&nbsp;%</td><td>84,9&nbsp;%</td><td>0,941</td><td>0,924</td></tr>
+<tr><td>K vecinos (KNN)</td><td>87,5&nbsp;%</td><td>88,2&nbsp;%</td><td>78,1&nbsp;%</td><td>82,8&nbsp;%</td><td>0,923</td><td>0,913</td></tr>
+</tbody></table><p class="guia"><strong>Cómo leer las métricas</strong> (696 estudiantes de prueba; ordenadas por ROC-AUC en validación cruzada, el criterio de elección). Accuracy (exactitud): porcentaje total de aciertos; decir que nadie abandona ya acertaría en el 61 %. Precisión: de los estudiantes con alerta, cuántos abandonaron de verdad. Recall (sensibilidad): de los que abandonaron, cuántos tuvieron alerta. F1: balance entre precisión y recall. ROC-AUC: qué tan bien ordena a los estudiantes de más a menos riesgo, de 0,5 (azar) a 1 (perfecto). ROC-AUC validación cruzada: el mismo valor medido dentro del entrenamiento.</p></div>
+      </li>
+      <li class="step" id="paso-5">
+        <p class="n">Paso 5 de 12</p>
+        <h2>Generaliza, no memoriza</h2>
+        <p>LightGBM tiene un ROC-AUC de 0,938 al entrenar, 0,928 en validación cruzada y 0,943 en prueba, y un accuracy de 88 % en las tres etapas. KNN muestra lo contrario: pasa de 1,000 al entrenar a 0,923 en prueba, señal de que memoriza.</p>
+        <p>Como prueba adicional, se predijo cada carrera con un modelo entrenado solo con las demás: el accuracy fue de 85 % y el ROC-AUC de 0,90.</p>
+        <figure><a href="../assets/img/abandono-universitario/08_generalizacion.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/08_generalizacion.png" alt="Generaliza, no memoriza" loading="lazy" width="1500" height="780"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-6">
+        <p class="n">Paso 6 de 12</p>
+        <h2>Aciertos y errores</h2>
+        <p>En la prueba, 269 estudiantes abandonaron. El modelo detectó a 235 (recall de 87 %) y se le escaparon 34. De las 282 alertas que dio, 235 eran correctas (precisión de 83 %).</p>
+        <figure><a href="../assets/img/abandono-universitario/09_matriz_confusion.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/09_matriz_confusion.png" alt="Aciertos y errores" loading="lazy" width="1290" height="750"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-7">
+        <p class="n">Paso 7 de 12</p>
+        <h2>Un riesgo que se puede leer tal cual</h2>
+        <p>La curva ROC muestra que el modelo separa bien a los dos grupos con cualquier umbral. La alerta se activa desde 33 % de riesgo, el punto que mejor equilibra precisión y recall en la validación cruzada.</p>
+        <p>El porcentaje también es confiable: cuando el modelo estima 65 % de riesgo, abandona el 64 % de esos estudiantes. Eso permite ordenar a los estudiantes y no solo marcarlos con un sí o un no.</p>
+        <figure><a href="../assets/img/abandono-universitario/10_curva_roc_calibracion.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/10_curva_roc_calibracion.png" alt="Un riesgo que se puede leer tal cual" loading="lazy" width="1650" height="750"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-8">
+        <p class="n">Paso 8 de 12</p>
+        <h2>Dónde se equivoca más</h2>
+        <p>Por carrera, el acierto va del 76 % en Equinicultura al 95 % en Enfermería. El modelo detecta al 94 % de los hombres y al 80 % de las mujeres que abandonan, aunque el género no entra al modelo: ellas abandonan menos. En esos grupos conviene combinar la alerta con el criterio de un tutor.</p>
+        <figure><a href="../assets/img/abandono-universitario/11_errores_por_grupo.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/11_errores_por_grupo.png" alt="Dónde se equivoca más" loading="lazy" width="1725" height="810"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-9">
+        <p class="n">Paso 9 de 12</p>
+        <h2>Qué sube y qué baja el riesgo</h2>
+        <p>Los coeficientes de la regresión logística, que empata con el modelo elegido, muestran la dirección de cada variable con lo demás constante. Aprobar más materias, sacar mejores notas y tener beca bajan el riesgo; empezar la carrera con más edad lo sube. A igual desempeño, Ingeniería informática y Educación básica tienen más riesgo y Trabajo social, menos.</p>
+        <figure><a href="../assets/img/abandono-universitario/12_coeficientes_logistica.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/12_coeficientes_logistica.png" alt="Qué sube y qué baja el riesgo" loading="lazy" width="1350" height="810"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-10">
+        <p class="n">Paso 10 de 12</p>
+        <h2>Qué anticipa el abandono</h2>
+        <p>SHAP mide cuánto aporta cada dato al riesgo de cada estudiante. La proporción de materias aprobadas pesa cuatro veces más que la nota promedio, que es la segunda; siguen la carrera, la edad y la beca. La importancia por permutación da el mismo orden.</p>
+        <p>La nota de admisión casi no influye: cómo le va al estudiante en el primer semestre dice mucho más que con qué nota entró.</p>
+        <figure><a href="../assets/img/abandono-universitario/14_shap.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/14_shap.png" alt="Qué anticipa el abandono" loading="lazy" width="1800" height="750"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-11">
+        <p class="n">Paso 11 de 12</p>
+        <h2>A quién ofrecer tutoría primero</h2>
+        <p>El modelo entrega a la universidad una lista de estudiantes ordenada por riesgo apenas termina el primer semestre. En la prueba, esa lista incluyó a 235 de los 269 que abandonaron: 87 de cada 100, con tiempo para ofrecerles ayuda.</p>
+        <p>El beneficio es aprovechar mejor un cupo limitado. Acompañando al 20 % de los estudiantes con más riesgo se llega al 51 % de los abandonos; con el 30 %, al 74 %.</p>
+        <figure><a href="../assets/img/abandono-universitario/15_capacidad_tutorias.png" title="Ampliar la imagen"><img src="../assets/img/abandono-universitario/15_capacidad_tutorias.png" alt="A quién ofrecer tutoría primero" loading="lazy" width="1410" height="780"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-12">
+        <p class="n">Paso 12 de 12</p>
+        <h2>Del modelo a una herramienta</h2>
+        <p>El modelo elegido se desplegó como un simulador web: se cambian las materias aprobadas, la nota, la carrera, la edad o la beca y el riesgo se actualiza al instante, con el efecto de cada dato frente a un estudiante típico.</p>
+        <p>Los árboles del modelo se exportaron a JavaScript y el cálculo corre en el navegador, sin servidor. Un script verifica que da el mismo riesgo que el modelo de Python en los 696 estudiantes de prueba.</p>
+        <figure><a href="../apps/abandono-universitario/index.html" title="Abrir la herramienta"><img src="../assets/img/abandono-universitario/simulador.png" alt="Del modelo a una herramienta" loading="lazy" width="1280" height="1000"></a></figure>
+        <div class="links">          <a class="btn btn-solid" href="../apps/abandono-universitario/index.html">Probar el simulador</a></div>
+      </li>
+        </ol>
+
+        <section class="outcome" id="conclusiones">
+          <h2>Conclusiones</h2>
+          <ul class="conclusiones">
+          <li><strong>Modelo:</strong> LightGBM fue el elegido entre cinco modelos de clasificación, con accuracy de 88 %, precisión de 83 %, recall de 87 %, F1 de 85 % y ROC-AUC de 0,94 en la prueba.</li>
+          <li><strong>Lección de método:</strong> cuatro de los cinco modelos empatan. Lo que hace buena la predicción es la información del primer semestre: con solo los datos de la matrícula, el ROC-AUC baja de 0,93 a 0,80 en validación cruzada.</li>
+          <li><strong>Qué anticipa el abandono:</strong> cuántas materias aprueba el estudiante, muy por encima de la nota promedio, la carrera, la edad y la beca.</li>
+          <li><strong>Decisión:</strong> revisar la lista de riesgo al cerrar el primer semestre y ofrecer tutoría o apoyo económico empezando por los casos más altos.</li>
+          <li><strong>Impacto:</strong> acompañando al 30 % de los estudiantes se llega al 74 % de los que abandonarían, más del doble que eligiendo al azar.</li>
+          </ul>
+        </section>
+
+        <details class="tech" id="tecnico">
+          <summary>Detalles técnicos</summary>
+          <div class="tech-body">
+<h3>Datos y preparación</h3>
+<p>Fuente de los datos: UCI Machine Learning Repository, base <em>Predict Students' Dropout and Academic Success</em>, licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Son 4.424 estudiantes y 36 variables, sin celdas vacías ni duplicados: 1.421 abandonaron, 2.209 se graduaron y 794 seguían matriculados al terminar la duración normal de la carrera. El modelo se entrena con quienes ya tienen un desenlace. Los 180 estudiantes de Animación y multimedia tienen en cero todas las materias, evaluaciones y notas de los dos semestres, aunque cerca de la mitad se graduó: es un registro que falta y no entran al modelo. Quedan 3.478 (2.782 de entrenamiento y 696 de prueba, separación estratificada). Los valores extremos se conservan. El conteo de materias aprobadas se reemplazó por la proporción (VIF de 45,6 a un máximo de 4,2). Las carreras con menos de 30 estudiantes en el entrenamiento se agrupan. Son 22 columnas tras el one-hot.</p>
+<h3>Modelos</h3>
+<p>Todos dentro de un <code>Pipeline</code> con <code>StandardScaler</code> y <code>OneHotEncoder</code>. LightGBM: 385 árboles, tasa de aprendizaje 0,027, 4 hojas por árbol, mínimo 30 estudiantes por hoja, lambda 2,1. Gradient boosting: 374 árboles, profundidad 2, tasa 0,033.  Random forest: 400 árboles, profundidad 10. Regresión logística: L2 con alpha 0,1. KNN: 81 vecinos ponderados por distancia.  En LightGBM se exige que aprobar más, sacar mejor nota o tener beca nunca suba el riesgo.</p>
+<h3>Umbral e intervalos</h3>
+<p>El umbral de alerta (0,333) maximiza F1 en las predicciones fuera de pliegue del entrenamiento. Intervalos del 95 % en la prueba: accuracy de 86 a 91 %, precisión de 79 a 88 %, recall de 83 a 92 %, F1 de 82 a 88 % y ROC-AUC de 0,924 a 0,961. Diferencia de ROC-AUC con LightGBM: KNN [−0,032; −0,009]; en los demás el intervalo cruza el cero.</p>
+<h3>Comprobaciones</h3>
+<p>Añadir deudas y matrícula al día sube el ROC-AUC de validación de 0,93 a 0,94, y usar las 30 variables disponibles también queda en 0,94: los siete datos conservan casi toda la capacidad predictiva. En la prueba, 38 estudiantes no presentaron ninguna evaluación y todos abandonaron, quizá antes de cerrar el semestre; sin ellos, el accuracy es de 88 % y el ROC-AUC de 0,93. Entre los becarios que abandonan, que son pocos (22 en la prueba), el modelo detecta al 64 %.</p>
+<h3>Limitaciones</h3>
+<p>Son datos de una sola institución portuguesa, así que el modelo debe reentrenarse con datos propios antes de usarse en otra. A los 794 estudiantes que seguían matriculados no se les puede calificar el acierto; el modelo daría alerta al 61 % de los que tienen registro académico. Los registros vacíos se identificaron después de una primera evaluación; con ellos incluidos, las métricas de prueba eran accuracy de 86 %, F1 de 83 % y ROC-AUC de 0,94. El modelo muestra asociaciones, no causas: el efecto de una tutoría o de una beca debe medirse con un piloto. La alerta sirve para ofrecer ayuda, nunca para decidir en contra de un estudiante.</p>
+</div>
+        </details>
+
+        <nav class="pager" aria-label="Otros proyectos">
+          <a href="valoracion-viviendas.html"><span>Proyecto anterior</span>Tasación automática de viviendas</a>
+          <a href="vision-poza-fusion.html"><span>Siguiente proyecto</span>Medición de la poza de fusión con redes neuronales</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="contact" id="contacto" aria-label="Contacto">
+  <div class="wrap">
+    <div class="channels">
+      <a href="mailto:ci.avila.diaz@gmail.com">ci.avila.diaz@gmail.com</a>
+      <a href="https://github.com/ivandiaz25" rel="noopener">github.com/ivandiaz25</a>
+    </div>
+  </div>
+</section>
+<footer class="base"><div class="wrap">© 2027 César Iván Ávila Díaz</div></footer>
+</body>
+</html>

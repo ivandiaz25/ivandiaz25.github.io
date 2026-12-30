@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visión por computador para la poza de fusión · César Ávila</title>
-<meta name="description" content="Segmentación de la poza en 14 ms por cuadro en CPU, con destilación desde el modelo del artículo para funcionar en cámaras sin etiquetas.">
+<meta name="description" content="La red mide el ancho de la poza con un error típico de 3,2 % frente a la medida manual, a la velocidad del video y en un computador común. Así una desviación se puede detectar mientras se construye la pieza.">
+<meta name="author" content="César Iván Ávila Díaz">
+<meta name="theme-color" content="#0f5560">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<link rel="canonical" href="https://ivandiaz25.github.io/proyectos/vision-poza-fusion.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://ivandiaz25.github.io/proyectos/vision-poza-fusion.html">
 <meta property="og:title" content="Visión por computador para la poza de fusión · César Ávila">
-<meta property="og:description" content="Segmentación de la poza en 14 ms por cuadro en CPU, con destilación desde el modelo del artículo para funcionar en cámaras sin etiquetas.">
-<meta property="og:image" content="https://ivandiaz25.github.io/assets/img/vision-poza-fusion/03_modelo_comparacion.png">
+<meta property="og:description" content="La red mide el ancho de la poza con un error típico de 3,2 % frente a la medida manual, a la velocidad del video y en un computador común. Así una desviación se puede detectar mientras se construye la pieza.">
+<meta property="og:image" content="https://ivandiaz25.github.io/assets/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/estilos.css">
 </head>
@@ -16,122 +25,172 @@
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../">César Ávila</a>
+    <a class="brand" href="../index.html">César Ávila<span>Análisis y ciencia de datos</span></a>
     <nav class="nav" aria-label="Principal">
-      <a href="../#proyectos">Proyectos</a>
-      <a href="../#perfil">Perfil</a>
-      <a href="../#herramientas">Herramientas</a>
-      <a class="btn btn-solid" href="../#contacto">Contacto</a>
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#experiencia">Experiencia</a>
+      <a href="../index.html#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://github.com/ivandiaz25" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main id="contenido">
-  <section class="case-head">
+  <section class="case-head" style="--ancho:15.22">
     <div class="wrap">
-      <p class="crumb"><a href="../#proyectos">Proyectos</a> / Manufactura aditiva</p>
-      <h1>Medir la poza de fusión en video, en tiempo real y sin tarjeta gráfica</h1>
-      <p class="lede">En la manufactura aditiva por arco, el tamaño de la poza de metal fundido anticipa defectos en la pieza. César entrenó una red liviana que dibuja su contorno y mide ancho y largo en 14 ms por cuadro en un procesador común. Para que funcione en montajes de cámara sin etiquetas, usó el modelo grande del artículo de referencia como maestro.</p>
-      <dl class="figures">
-        <div><dt>95,8 %</dt><dd>de coincidencia con la anotación (Dice) en 1.650 cuadros de prueba; el modelo del artículo logra 95,6 %</dd></div>
-        <div><dt>90 %</dt><dd>de coincidencia en montajes sin etiquetas manuales (76 % antes de la destilación)</dd></div>
-        <div><dt>16×</dt><dd>más rápida que el modelo del artículo en CPU</dd></div>
-      </dl>
-      <p class="tools">Python, PyTorch, OpenCV, ONNX Runtime, Streamlit</p>
+      <p class="crumb"><a href="../index.html#proyectos">Proyectos</a> / Manufactura aditiva · Visión por computador</p>
+      <h1 class="titulo"><span>Medición de la poza de fusión en</span> <span>procesos de manufactura aditiva</span> <span>WAAM empleando redes neuronales</span></h1>
+      <p class="lede">En la manufactura aditiva por arco (WAAM), una pieza metálica se construye depositando cordones de soldadura capa sobre capa. Se implementó una red neuronal liviana que encuentra el metal fundido en cada cuadro del video y mide su tamaño, para saber si el proceso va bien mientras ocurre.</p>
       <div class="links">
-          <a class="btn btn-solid" href="https://poza-fusion-waam.streamlit.app" rel="noopener">Probar la app</a>
+          <a class="btn btn-solid" href="../apps/poza-fusion/index.html">Probar la app</a>
           <a class="btn btn-line" href="https://github.com/ivandiaz25/monitoreo-poza-fusion-waam" rel="noopener">Ver código</a>
       </div>
+      <dl class="figures">
+        <div><dt>95,8 %</dt><dd>de coincidencia mediana con el contorno trazado a mano (Dice) en 1.650 cuadros de prueba</dd></div>
+        <div><dt>92 de 100</dt><dd>cuadros con una diferencia de ancho de hasta 10 % frente a la medida manual</dd></div>
+        <div><dt>13,5 ms</dt><dd>por cuadro en CPU, 16 veces más rápido que una red grande de igual precisión</dd></div>
+      </dl>
     </div>
   </section>
 
   <div class="wrap">
-    <section class="brief">
-      <h2>El problema</h2>
-      <div>
-        <p>El equipo de proceso quiere vigilar la poza mientras se deposita el metal, no revisar los videos después. El modelo publicado con los datos es preciso, pero tarda 220 ms por cuadro en CPU, y una red pequeña entrenada solo con las etiquetas disponibles fallaba en los montajes de cámara sin anotar (Dice 76 %).</p>
-        <p class="data">Datos: WAAM-ViD (Universidad de Cranfield, 2025): 110 videos de deposición de acero, 3.024 cuadros anotados a mano para entrenar y 1.650 de prueba en 8 videos que no se usan al entrenar. Licencia CC BY-NC-ND 4.0.</p>
-      </div>
+    <section class="en-resumen" aria-label="En resumen">
+      <div><h2>Por qué importa</h2><p>La corriente, la velocidad de avance y el alambre definen el tamaño de la poza, y la poza define el cordón que queda en la pieza. Es la primera señal visible de que un parámetro se desvió.</p></div>
+      <div><h2>Qué se implementó</h2><p>Segmentación con una U-Net de 1,9 millones de parámetros en PyTorch, ajustada por destilación y exportada a ONNX. Medida de largo, ancho y área con OpenCV.</p></div>
+      <div><h2>Resultado</h2><p>Dice mediano de 95,8 % en 1.650 cuadros. El contorno queda típicamente a 1 píxel del trazado a mano, con errores medianos de 3,2 % en el ancho y 1,2 % en el largo.</p></div>
+      <div><h2>Impacto</h2><p>El video se convierte en una medida continua que se puede comparar con la corriente y la velocidad. Una desviación se detecta mientras se deposita la capa, no al inspeccionar la pieza terminada.</p></div>
     </section>
+    <div class="datos-fuente">
+      <p><strong>Datos.</strong> 110 videos públicos de deposición de acero con dos cámaras, 3.024 cuadros anotados para entrenar y 1.650 de prueba.</p>
+      <ul class="chips"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>ONNX Runtime</li><li>pandas</li><li>Matplotlib</li></ul>
+    </div>
 
-    <ol class="steps">
-    <li class="step">
+    <div class="caso">
       <div>
-        <p class="n">Paso 1 de 4</p>
-        <h2>Exploración</h2>
-        <p>Los videos vienen de 11 montajes y dos cámaras: una pasiva de alto rango dinámico y otra con iluminación láser. Cambian el ángulo, la distancia y el brillo. Un modelo que solo aprende de unos montajes puede fallar en otros, aunque la poza sea la misma.</p>
-      </div>
-      <figure><a href="../assets/img/vision-poza-fusion/01_exploracion_montajes.png"><img src="../assets/img/vision-poza-fusion/01_exploracion_montajes.png" alt="Exploración: Los videos vienen de 11 montajes y dos cámaras: una pasiva de alto rango dinámico y otra con iluminación láser" loading="lazy" width="1650" height="990"></a></figure>
-    </li>
-    <li class="step">
-      <div>
-        <p class="n">Paso 2 de 4</p>
-        <h2>Descriptivo</h2>
-        <p>Las etiquetas manuales se concentran en los primeros montajes; los montajes 7, 8, 10 y 11 no tienen ninguna para entrenar. Además, los cuadros de la cámara con láser son mucho más oscuros (brillo medio de 36 a 44 frente a 55 a 76). Ahí estaba el riesgo.</p>
-      </div>
-      <figure><a href="../assets/img/vision-poza-fusion/02_descriptivo_etiquetas_brillo.png"><img src="../assets/img/vision-poza-fusion/02_descriptivo_etiquetas_brillo.png" alt="Descriptivo: Las etiquetas manuales se concentran en los primeros montajes; los montajes 7, 8, 10 y 11 no tienen ninguna para entrenar" loading="lazy" width="1650" height="570"></a></figure>
-    </li>
-    <li class="step">
-      <div>
-        <p class="n">Paso 3 de 4</p>
-        <h2>Modelo predictivo</h2>
-        <p>Se compararon cuatro métodos sobre los mismos cuadros: un umbral clásico, el DeepLabv3 del artículo, la red liviana entrenada solo con etiquetas manuales y la misma red después de la destilación. En la destilación, el modelo del artículo etiquetó 2.378 cuadros sin anotar y la red liviana se reentrenó con ellos, con cambios fuertes de brillo, escala y giro. En los montajes sin etiquetas, el Dice pasó de 76 % a 90 %.</p>
-      </div>
-      <figure><a href="../assets/img/vision-poza-fusion/03_modelo_comparacion.png"><img src="../assets/img/vision-poza-fusion/03_modelo_comparacion.png" alt="Modelo predictivo: Se compararon cuatro métodos sobre los mismos cuadros: un umbral clásico, el DeepLabv3 del artículo, la red liviana entrenada solo con etiquetas manuales y la misma red después de la destilación" loading="lazy" width="1350" height="600"></a></figure>
-    </li>
-    <li class="step">
-      <div>
-        <p class="n">Paso 4 de 4</p>
-        <h2>Decisión</h2>
-        <p>La red final dibuja el contorno de la poza en 14 ms por cuadro, 16 veces más rápido que el modelo del artículo, y mide ancho y largo con errores medianos de 3,2 % y 1,2 %. Para producción conviene la red liviana, y repetir la destilación cada vez que se instale una cámara nueva: no exige etiquetar a mano.</p>
-      </div>
-      <figure><a href="../assets/img/vision-poza-fusion/04_decision_contornos.png"><img src="../assets/img/vision-poza-fusion/04_decision_contornos.png" alt="Decisión: La red final dibuja el contorno de la poza en 14 ms por cuadro, 16 veces más rápido que el modelo del artículo, y mide ancho y largo con errores medianos de 3,2 % y 1,2 %" loading="lazy" width="1650" height="510"></a></figure>
-    </li>
-    </ol>
+        <ol class="steps">
+      <li class="step ancho" id="paso-1">
+        <p class="n">Paso 1 de 8</p>
+        <h2>De dónde salen los videos</h2>
+        <p>Un arco eléctrico funde un alambre y el metal líquido forma la poza, que al enfriarse se convierte en el cordón. La cámara viaja con la antorcha y graba la poza durante todo el recorrido.</p>
+        <figure><video muted loop playsinline controls preload="none" width="1440" height="610" poster="../assets/img/vision-poza-fusion/anim_proceso.jpg" aria-label="Animación: De dónde salen los videos"><source src="../assets/img/vision-poza-fusion/anim_proceso.mp4" type="video/mp4"></video></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-2">
+        <p class="n">Paso 2 de 8</p>
+        <h2>El reto: una misma poza, 11 vistas distintas</h2>
+        <p>El brillo del arco oculta parte de la poza, y entre un montaje de cámara y otro cambian el ángulo, la distancia y la iluminación. Cuatro de los 11 montajes no tienen imágenes anotadas para entrenar, así que el modelo debe funcionar también con cámaras nuevas.</p>
+        <figure><a href="../assets/img/vision-poza-fusion/01_exploracion_montajes.png" title="Ampliar la imagen"><img src="../assets/img/vision-poza-fusion/01_exploracion_montajes.png" alt="El reto: una misma poza, 11 vistas distintas" loading="lazy" width="1650" height="990"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-3">
+        <p class="n">Paso 3 de 8</p>
+        <h2>Cómo encuentra la red la poza</h2>
+        <p>La animación muestra lo que calcula DeepLabv3-ResNet50, la red grande, en un cuadro real, con mapas de ejemplo por capa. Las primeras capas detectan bordes, las siguientes reconocen partes de la escena y al final cada píxel recibe una probabilidad de ser poza. La U-Net elegida sigue el mismo principio, de la imagen a la máscara, con 20 veces menos parámetros.</p>
+        <figure><video muted loop playsinline controls preload="none" width="1280" height="490" poster="../assets/img/vision-poza-fusion/anim_capas.jpg" aria-label="Animación: Cómo encuentra la red la poza"><source src="../assets/img/vision-poza-fusion/anim_capas.mp4" type="video/mp4"></video></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-4">
+        <p class="n">Paso 4 de 8</p>
+        <h2>Qué red conviene usar</h2>
+        <p>El <strong>umbral clásico</strong> confunde el arco con la poza. <strong>DeepLabv3-ResNet50</strong> es precisa, pero tarda 220 ms por cuadro. La <strong>U-Net</strong> es rápida, aunque entrenada solo con las etiquetas manuales bajaba a 75,9 % en cámaras nuevas.</p>
+        <p>Con <strong>destilación</strong>, la red grande etiquetó 2.378 cuadros sin anotar y la U-Net aprendió de ellos. Subió a 90,5 % en cámaras nuevas sin perder velocidad, por eso es la elegida.</p>
+        <figure><a href="../assets/img/vision-poza-fusion/03_modelo_comparacion.png" title="Ampliar la imagen"><img src="../assets/img/vision-poza-fusion/03_modelo_comparacion.png" alt="Qué red conviene usar" loading="lazy" width="1650" height="690"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-5">
+        <p class="n">Paso 5 de 8</p>
+        <h2>Cuánto se aleja del contorno manual</h2>
+        <p>El <strong>Dice</strong> mide cuánto se superponen los dos contornos: 100 % es coincidencia perfecta. El valor mediano es 95,8 %, y la distancia típica entre contornos es de 1 píxel (imagen de 320 × 256), el 2,2 % del ancho de la poza.</p>
+        <p>Las diferencias aparecen en el borde y donde el alambre tapa la poza. La cámara con láser es la más difícil: su Dice mediano es de 90,8 %, frente a 96,2 % con la cámara pasiva.</p>
+        <figure><a href="../assets/img/vision-poza-fusion/05_red_vs_manual.png" title="Ampliar la imagen"><img src="../assets/img/vision-poza-fusion/05_red_vs_manual.png" alt="Cuánto se aleja del contorno manual" loading="lazy" width="1950" height="1050"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-6">
+        <p class="n">Paso 6 de 8</p>
+        <h2>Qué tan confiables son las medidas</h2>
+        <p>Para controlar el proceso importa el tamaño, no solo la forma. El error mediano es de 3,2 % en el ancho y 1,2 % en el largo, similar al de la red grande. En 92 de cada 100 cuadros el ancho difiere del manual en 10 % o menos; en el largo, en 98 de cada 100.</p>
+        <figure><a href="../assets/img/vision-poza-fusion/06_error_medidas.png" title="Ampliar la imagen"><img src="../assets/img/vision-poza-fusion/06_error_medidas.png" alt="Qué tan confiables son las medidas" loading="lazy" width="1650" height="750"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-7">
+        <p class="n">Paso 7 de 8</p>
+        <h2>La red siguiendo un video completo</h2>
+        <p>La medida de la red sigue a la manual durante todo el recorrido. En la curva se lee el proceso: la poza crece al encender el arco, se estabiliza cerca de 40 píxeles y vuelve a ensancharse al final. Un cambio como ese es la señal que un operario necesita ver a tiempo.</p>
+        <figure><video muted loop playsinline controls preload="none" width="1440" height="520" poster="../assets/img/vision-poza-fusion/anim_video.jpg" aria-label="Animación: La red siguiendo un video completo"><source src="../assets/img/vision-poza-fusion/anim_video.mp4" type="video/mp4"></video></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-8">
+        <p class="n">Paso 8 de 8</p>
+        <h2>De la medida a la decisión</h2>
+        <p>El calor que recibe cada milímetro de cordón aumenta con la corriente y disminuye con la velocidad de avance, y la poza responde a ese calor. Con su tamaño medido en cada cuadro se sabe qué parámetro revisar primero.</p>
+        
+        <div class="tabla-modelos lectura"><table><thead><tr><th>Lo que muestra la poza</th><th>Qué suele indicar</th><th>Riesgo en la pieza</th><th>Qué parámetro revisar</th></tr></thead><tbody>
+<tr><td>Crece en largo y ancho</td><td>Entra más calor por milímetro de cordón</td><td>Cordón demasiado ancho o metal que se derrama</td><td>Bajar la corriente o aumentar la velocidad de avance</td></tr>
+<tr><td>Se hace angosta</td><td>Entra menos calor por milímetro de cordón</td><td>Falta de fusión entre capas</td><td>Subir la corriente o reducir la velocidad de avance</td></tr>
+<tr><td>Cambia de tamaño de un cuadro a otro</td><td>Arco o alambre inestables</td><td>Cordón de ancho irregular</td><td>Revisar la alimentación del alambre y la altura de la antorcha</td></tr>
+</tbody></table></div>
+      </li>
+        </ol>
 
-    <section class="outcome">
-      <h2>Resultado para el negocio</h2>
-      <p>Un sistema que mide la poza en tiempo real en un computador sin tarjeta gráfica, y un procedimiento para adaptarlo a una cámara nueva sin anotar imágenes. La app permite probarlo con cuadros de ejemplo o con un video propio.</p>
-    </section>
+        <section class="outcome" id="conclusiones">
+          <h2>Conclusiones</h2>
+          <ul class="conclusiones">
+          <li><strong>Precisión:</strong> la red reproduce el contorno manual con un Dice mediano de 95,8 % y mide el ancho con un error mediano de 3,2 %. Sirve para seguir la tendencia del tamaño; un cambio menor a 10 % en un solo cuadro puede ser error de medida.</li>
+          <li><strong>Velocidad:</strong> 13,5 ms por cuadro en CPU. Alcanza para video de 25 a 30 cuadros por segundo sin tarjeta gráfica.</li>
+          <li><strong>Cámaras nuevas:</strong> el Dice pasó de 75,9 % a 90,5 % sin anotar más imágenes a mano, lo que reduce el costo de llevar el sistema a otra máquina.</li>
+          <li><strong>Impacto en el proceso:</strong> con la poza medida en cada cuadro se puede construir la relación entre corriente, velocidad y geometría, y usarla para elegir parámetros y corregirlos durante la fabricación.</li>
+          </ul>
+        </section>
 
-    <details class="tech">
-      <summary>Detalles técnicos</summary>
-      <div class="tech-body">
-<h3>Comparación en los 1.650 cuadros de prueba</h3>
-<table><thead><tr><th>Método</th><th>Dice mediano</th><th>Con etiquetas</th><th>Sin etiquetas</th><th>Error de ancho</th><th>ms por cuadro</th></tr></thead><tbody>
-<tr><td>Umbral clásico (Otsu)</td><td>32,8 %</td><td>34,8 %</td><td>2,1 %</td><td>151,9 %</td><td>0,1</td></tr>
-<tr><td>DeepLabv3-ResNet50 (artículo)</td><td>95,6 %</td><td>95,8 %</td><td>87,7 %</td><td>3,5 %</td><td>220,3</td></tr>
-<tr><td>U-Net, solo etiquetas manuales</td><td>95,2 %</td><td>95,5 %</td><td>75,9 %</td><td>4,1 %</td><td>13,7</td></tr>
-<tr><td>U-Net con destilación (final)</td><td>95,8 %</td><td>96,0 %</td><td>90,5 %</td><td>3,2 %</td><td>13,5</td></tr>
+        <details class="tech" id="tecnico">
+          <summary>Detalles técnicos</summary>
+          <div class="tech-body">
+<h3>Evaluación</h3>
+<table><thead><tr><th>Método</th><th>Parámetros</th><th>Dice mediano</th><th>Dice en cámaras nuevas</th><th>Error del ancho</th><th>Error del largo</th><th>ms por cuadro</th></tr></thead><tbody>
+<tr><td>Umbral clásico (Otsu)</td><td>–</td><td>32,8 %</td><td>2,1 %</td><td>151,9 %</td><td>31,6 %</td><td>0,1</td></tr>
+<tr><td>DeepLabv3-ResNet50</td><td>39,6 M</td><td>95,6 %</td><td>87,7 %</td><td>3,5 %</td><td>1,4 %</td><td>220</td></tr>
+<tr><td>U-Net, solo etiquetas manuales</td><td>1,9 M</td><td>95,2 %</td><td>75,9 %</td><td>4,1 %</td><td>1,2 %</td><td>13,7</td></tr>
+<tr><td>U-Net destilada (final)</td><td>1,9 M</td><td>95,8 %</td><td>90,5 %</td><td>3,2 %</td><td>1,2 %</td><td>13,5</td></tr>
 </tbody></table>
-<p>"Con etiquetas" agrupa los videos de prueba 5, 15, 25, 35, 45 y 90, de montajes que tienen cuadros anotados a mano. "Sin etiquetas" son los videos 100 y 110, de montajes sin ninguna anotación manual; la destilación sí usó cuadros sin anotar de otros videos de esos montajes, nunca de los videos de prueba.</p>
+<p>Errores medianos frente a la medida sobre el contorno manual, en los 1.628 cuadros de prueba con poza visible. La mejor época se eligió con dos videos completos reservados, no con cuadros al azar, porque los cuadros vecinos de un mismo video son casi idénticos. DeepLabv3 se usó con los pesos incluidos en la base de datos.</p>
 <h3>Destilación</h3>
-<p>Se extrajeron 24 cuadros por video de 100 videos (se excluyeron los 8 de prueba y los 2 de validación). El modelo del artículo predijo cada máscara y se descartaron las dudosas: aquellas cuya entropía total, dividida por el área de la poza, superaba 0,5 bits por píxel, y las de menos de 300 píxeles. Quedaron 2.378 cuadros de los 11 montajes. La red liviana partió de sus pesos anteriores y se ajustó con tasa de aprendizaje 3·10<sup>-4</sup>, con los cuadros pseudoetiquetados al doble de peso y aumentos de escala, giro, espejo, brillo, contraste, gamma, desenfoque y ruido.</p>
-<h3>Red y despliegue</h3>
-<p>U-Net de 1,9 millones de parámetros con entrada de 128 × 160 píxeles, pérdida Dice + entropía cruzada y selección de la mejor época con dos videos completos reservados (18 y 69). Se exportó a ONNX para que la app corra sin PyTorch.</p>
+<p>24 cuadros de cada uno de 100 videos (sin los de prueba ni validación). Se descartaron las predicciones de la red grande con entropía mayor a 0,5 bits por píxel de poza o con menos de 300 píxeles. Ajuste de 8 épocas con tasa de aprendizaje 3·10⁻⁴ y aumentos de escala, giro, espejo, brillo, contraste, gamma, desenfoque y ruido.</p>
 <h3>Limitaciones</h3>
-<p>Los montajes sin etiquetas se evalúan con solo dos videos. Los errores del modelo maestro pasan a la red liviana. Las medidas están en píxeles; pasarlas a milímetros requiere calibrar la cámara.</p>
+<p>Las cámaras nuevas se evalúan con solo dos videos, y la destilación usó cuadros sin anotar de otros videos de esos mismos montajes, nunca de los videos de prueba: el resultado representa una cámara de la que ya se grabó material. Las medidas están en píxeles; pasarlas a milímetros requiere la calibración de cada cámara. En 22 cuadros sin poza, al encender o apagar el arco, la red marcó una en 13: en uso real conviene medir solo con el arco estable.</p>
+<h3>Datos</h3>
+<p>Fuente de los datos: WAAM-ViD, Universidad de Cranfield, licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a>, de uso no comercial. Los cuadros se muestran reducidos y con los contornos dibujados encima.</p>
 </div>
-    </details>
+        </details>
 
-    <nav class="pager" aria-label="Otros proyectos">
-      <a href="mantenimiento-predictivo.html"><span>Proyecto anterior</span>Mantenimiento predictivo de motores</a>
-      <a href="../#proyectos"><span>Volver</span>Todos los proyectos</a>
-    </nav>
+        <nav class="pager" aria-label="Otros proyectos">
+          <a href="abandono-universitario.html"><span>Proyecto anterior</span>Detección temprana del abandono universitario</a>
+          <a href="valoracion-viviendas.html"><span>Siguiente proyecto</span>Tasación automática de viviendas</a>
+        </nav>
+      </div>
+    </div>
   </div>
 </main>
 
-<section class="contact" id="contacto">
+<script>
+/* Las animaciones se cargan y reproducen solo mientras están a la vista, y nunca si el sistema pide menos movimiento. */
+(() => {
+  const videos = document.querySelectorAll("video");
+  if (!videos.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const vistos = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), {threshold: 0.35});
+  videos.forEach(v => vistos.observe(v));
+})();
+</script>
+<section class="contact" id="contacto" aria-label="Contacto">
   <div class="wrap">
-    <h2>César está disponible para trabajo remoto como analista o científico de datos.</h2>
-    <p>Atiende procesos de selección en español, portugués e inglés.</p>
     <div class="channels">
       <a href="mailto:ci.avila.diaz@gmail.com">ci.avila.diaz@gmail.com</a>
       <a href="https://github.com/ivandiaz25" rel="noopener">github.com/ivandiaz25</a>
-      <a class="btn btn-solid" href="../cv/CV_Cesar_Avila_Diaz.pdf" download>Descargar hoja de vida (PDF)</a>
     </div>
   </div>
 </section>
-<footer class="base"><div class="wrap">© 2026 César Iván Ávila Díaz. Los proyectos usan datos públicos de Olist, IBM, Rossmann (Kaggle), la NASA y la Universidad de Cranfield.</div></footer>
+<footer class="base"><div class="wrap">© 2027 César Iván Ávila Díaz</div></footer>
 </body>
 </html>

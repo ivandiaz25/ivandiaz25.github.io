@@ -1,0 +1,19 @@
+/* Simuladores y dashboards: letra y barra del portafolio, para que todo se vea como un mismo sitio. */
+@font-face{font-family:"Plex Sans";src:url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url("../fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Plex Condensed";src:url("../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2") format("woff2");font-weight:600 700;font-display:swap}
+:root{--bg:#f6f8f8;font-family:"Plex Sans","Segoe UI",system-ui,sans-serif}
+body h1{font-family:"Plex Condensed","Arial Narrow","Segoe UI",sans-serif;font-size:clamp(25px,3vw,32px);font-weight:600;line-height:1.15}
+.barra-sitio{background:#fff;border-bottom:1px solid #d9dfe1}
+.barra-sitio div{max-width:1280px;margin:0 auto;padding:0 32px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.barra-sitio.ancha div{max-width:1360px}
+.barra-sitio span{display:flex;gap:22px;font-size:15px}
+.barra-sitio a{color:#4c575f;text-decoration:none;padding:8px 0}
+.barra-sitio a:hover{color:#0f5560;text-decoration:underline;text-underline-offset:4px}
+.barra-sitio .marca{font-family:"Plex Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:19px;color:#1d2327}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b8420a;outline-offset:2px}
+@media (max-width:640px){
+  .barra-sitio div{padding:0 16px}
+  .barra-sitio span{gap:16px;font-size:14px}
+}

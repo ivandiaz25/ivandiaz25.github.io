@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmentación de la poza de fusión · WAAM</title>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.js"></script>
+<script src="ejemplos.js"></script>
+<script src="poza.js"></script>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#191919;--ink2:#5f6670;--line:#e3e6ea;--blue:#0f5560;--orange:#e8590c;
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink)}
+  header,main,footer{max-width:1360px;margin:0 auto;padding-left:32px;padding-right:32px}
+  header{padding-top:22px;padding-bottom:12px}
+  h1{margin:0;font-size:24px;font-weight:650}
+  .sub{margin:6px 0 0;color:var(--ink2);font-size:14px;line-height:1.55;text-align:justify}
+  main{display:grid;grid-template-columns:372px 1fr;gap:16px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  h2{font-size:14px;margin:0 0 10px;font-weight:650}
+  .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .mini{display:flex;flex-direction:column;justify-content:flex-start;font:inherit;text-align:left;padding:0;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;overflow:hidden}
+  .mini:hover{border-color:#8fb5ba}
+  .mini:focus-visible{outline:3px solid #8fb5ba}
+  .mini[aria-pressed=true]{border-color:var(--orange)}
+  .mini canvas{border-radius:0}
+  .mini b{display:block;font-size:12px;line-height:1.25;font-weight:650;padding:5px 6px 0}
+  .mini span{display:block;font-size:11px;line-height:1.25;color:var(--ink2);padding:1px 6px 6px}
+  canvas{width:100%;height:auto;border-radius:8px;background:#111;display:block}
+  .imagenes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .leyenda{font-size:13px;color:var(--ink2);margin:9px 0 0;display:flex;gap:16px;flex-wrap:wrap;min-height:18px}
+  .leyenda i{display:inline-block;width:20px;height:0;border-top:4px solid;vertical-align:middle;margin-right:6px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .label{font-size:12.5px;color:var(--ink2)}
+  .value{font-size:25px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--blue)}
+  .det{font-size:12.5px;color:var(--ink2);margin-top:3px}
+  .nota{font-size:13px;color:var(--ink2);margin:14px 0 0;line-height:1.6;text-align:justify}
+  footer{padding-top:18px;padding-bottom:28px;font-size:12px;color:var(--ink2)}
+  a{color:var(--blue)}
+  @media (max-width:1050px){main{grid-template-columns:1fr}.minis{grid-template-columns:repeat(5,1fr)}}
+  @media (max-width:700px){.minis{grid-template-columns:repeat(3,1fr)}.imagenes{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+</style>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<meta name="description" content="App que segmenta la poza de fusión en 15 imágenes de prueba con una red U-Net en el navegador y la compara con el trazo manual.">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<link rel="canonical" href="https://ivandiaz25.github.io/apps/poza-fusion/index.html">
+<link rel="stylesheet" href="../../assets/css/herramientas.css">
+</head>
+<body>
+<nav class="barra-sitio ancha" aria-label="Portafolio"><div><a class="marca" href="../../index.html">César Ávila</a><span><a href="../../proyectos/vision-poza-fusion.html">Ver el caso</a><a href="../../index.html#proyectos">Proyectos</a></span></div></nav>
+<header>
+  <h1>Segmentación de la poza de fusión en manufactura aditiva por arco (WAAM)</h1>
+  <p class="sub">Elija una de las 15 imágenes de prueba. La red U-Net encuentra la poza en ese momento, dentro del navegador, y su resultado se compara con el contorno trazado a mano.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Imágenes de prueba</h2>
+    <div class="minis" id="minis"></div>
+  </section>
+  <section id="resultado">
+    <div class="imagenes">
+      <div class="card"><h2>Imagen de la cámara</h2><canvas id="cEntrada" width="960" height="768"></canvas><p class="leyenda" id="estado" aria-live="polite">Cargando la red…</p></div>
+      <div class="card"><h2>Poza encontrada por la red</h2><canvas id="cSalida" width="960" height="768"></canvas>
+        <p class="leyenda"><span><i style="border-color:#f47230"></i>Red</span><span><i style="border-color:#00b8d0"></i>Trazo manual</span></p></div>
+    </div>
+    <div class="kpis">
+      <div class="card"><div class="label">Coincidencia (Dice)</div><div class="value" id="kDice">—</div><div class="det">100 % es perfecta</div></div>
+      <div class="card"><div class="label">Ancho de la poza</div><div class="value" id="kAncho">—</div><div class="det" id="dAncho">&nbsp;</div></div>
+      <div class="card"><div class="label">Largo de la poza</div><div class="value" id="kLargo">—</div><div class="det" id="dLargo">&nbsp;</div></div>
+      <div class="card"><div class="label">Tiempo de la red</div><div class="value" id="kTiempo">—</div><div class="det">en este navegador</div></div>
+    </div>
+    <p class="nota"><strong>En toda la prueba (1.650 cuadros):</strong> Dice mediano de 95,8 %, error mediano de 3,2 % en el ancho y de 1,2 % en el largo. Las medidas están en píxeles. Las imágenes oscuras se aclaran solo para mostrarlas; la red recibe la imagen original.</p>
+  </section>
+</main>
+<footer><a href="../../proyectos/vision-poza-fusion.html">Ver el caso completo</a> · <a href="https://github.com/ivandiaz25/monitoreo-poza-fusion-waam">Código</a></footer>
+
+<script src="modelo_onnx.js"></script>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const ROJA = [244, 114, 48], MANUAL = [0, 229, 255];
+  const fmt = (x, d = 0) => x.toLocaleString("es-CO", {minimumFractionDigits: d, maximumFractionDigits: d});
+
+  function aGris(fuente, w, h) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d"); ctx.drawImage(fuente, 0, 0, w, h);
+    const d = ctx.getImageData(0, 0, w, h).data, g = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) g[i] = Math.round(0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]);
+    return g;
+  }
+
+  // Solo para mostrar: aclara los cuadros oscuros y amplía los pequeños. La red recibe el cuadro sin este ajuste.
+  function aclarar(gris) {
+    const hist = new Uint32Array(256); for (const v of gris) hist[v]++;
+    let n = 0, p = 255; while (p > 0 && (n += hist[p]) < gris.length * 0.005) p--;
+    const k = Math.min(2.6, Math.max(1, 225 / Math.max(p, 1)));
+    return k === 1 ? gris : Uint8Array.from(gris, (v) => Math.min(255, v * k));
+  }
+
+  function borde(m, w, h, g) {          // contorno de la máscara, con grosor 2g - 1
+    const b = new Uint8Array(w * h);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      if (m[i] && !(m[i - 1] && m[i + 1] && m[i - w] && m[i + w]))
+        for (let dy = 1 - g; dy < g; dy++) for (let dx = 1 - g; dx < g; dx++) { const p = (y + dy) * w + x + dx; if (p >= 0 && p < b.length) b[p] = 1; }
+    }
+    return b;
+  }
+
+  function dibujar(gris, red, manual, w, h) {
+    const W = 3 * w, H = 3 * h, amp = (a) => Poza.ampliarBilineal(a, w, h, W, H), bin = (a) => Uint8Array.from(amp(a), (v) => v > 0.5 ? 1 : 0);
+    const g = amp(aclarar(gris)), r = bin(red), br = borde(r, W, H, 4), bm = borde(bin(manual), W, H, 2);
+    const a = $("cEntrada").getContext("2d"), b = $("cSalida").getContext("2d"), ia = a.createImageData(W, H), ib = b.createImageData(W, H);
+    for (let i = 0; i < W * H; i++) {
+      const v = g[i]; ia.data.set([v, v, v, 255], 4 * i);
+      ib.data.set(bm[i] ? [...MANUAL, 255] : br[i] ? [...ROJA, 255] : r[i] ? [0.25 * ROJA[0] + 0.75 * v, 0.25 * ROJA[1] + 0.75 * v, 0.25 * ROJA[2] + 0.75 * v, 255] : [v, v, v, 255], 4 * i);
+    }
+    a.putImageData(ia, 0, 0); b.putImageData(ib, 0, 0);
+  }
+
+  function cargarImagen(src) {
+    return new Promise((ok, mal) => { const img = new Image(); img.onload = () => ok(img); img.onerror = mal; img.src = src; });
+  }
+
+  const minis = window.EJEMPLOS.map((e) => {
+    const b = document.createElement("button"), c = document.createElement("canvas"), t = document.createElement("b"), d = document.createElement("span");
+    b.type = "button"; b.className = "mini"; b.setAttribute("aria-pressed", "false");
+    c.width = 320; c.height = 256; t.textContent = e.nombre; d.textContent = e.camara; b.append(c, t, d); $("minis").appendChild(b);
+    const datos = Promise.all([cargarImagen(e.src), cargarImagen(e.manual)]).then(([img, man]) => {
+      const w = img.naturalWidth, h = img.naturalHeight, gris = aGris(img, w, h), g = aclarar(gris), x = c.getContext("2d"), z = x.createImageData(w, h);
+      for (let i = 0; i < g.length; i++) z.data.set([g[i], g[i], g[i], 255], 4 * i);
+      x.putImageData(z, 0, 0);
+      return {w, h, gris, manual: Uint8Array.from(aGris(man, w, h), (v) => v > 0 ? 1 : 0)};
+    });
+    return {e, b, datos};
+  });
+
+  ort.env.wasm.numThreads = 1;
+  ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+  let sesion;
+  try {
+    const bin = atob(window.MODELO_ONNX_B64);
+    sesion = await ort.InferenceSession.create(Uint8Array.from(bin, (x) => x.charCodeAt(0)), {executionProviders: ["wasm"]});
+    await Poza.segmentar(sesion, ort, new Uint8Array(320 * 256), 320, 256);   // calentamiento: la primera pasada es más lenta
+  } catch (err) {
+    $("estado").textContent = "No se pudo cargar la red en este navegador."; console.error(err); return;
+  }
+
+  function comparar(clave, red, man) {
+    const dif = 100 * (red / man - 1), s = Math.abs(dif) < 0.05 ? "" : dif > 0 ? "+" : "−";
+    $("k" + clave).textContent = fmt(red) + " px"; $("d" + clave).textContent = `A mano ${fmt(man)} px (${s}${fmt(Math.abs(dif), 1)} %)`;
+  }
+
+  let turno = 0, cola = Promise.resolve();
+  function elegir(m, porClic) {
+    const n = ++turno; minis.forEach((x) => x.b.setAttribute("aria-pressed", x === m));
+    cola = cola.then(async () => {
+      if (n !== turno) return;                                               // hubo otro clic después
+      const {w, h, gris, manual} = await m.datos, r = await Poza.segmentar(sesion, ort, gris, w, h);
+      let a = 0, b = 0, c = 0; for (let i = 0; i < manual.length; i++) { a += r.mascara[i]; b += manual[i]; c += r.mascara[i] & manual[i]; }
+      const dice = 2 * c / (a + b), gm = Poza.geometria(manual, w, h);
+      dibujar(gris, r.mascara, manual, w, h);
+      $("kDice").textContent = fmt(dice * 100, 1) + " %"; $("kTiempo").textContent = fmt(r.ms) + " ms";
+      comparar("Ancho", r.geo.ancho, gm.ancho); comparar("Largo", r.geo.largo, gm.largo);
+      $("estado").textContent = `${m.e.nombre} · ${m.e.camara}`;
+      window.ULTIMO = {id: m.e.id, dice, mascara: Array.from(r.mascara)};
+      if (porClic && innerWidth <= 1050) $("resultado").scrollIntoView({behavior: "smooth"});
+    });
+  }
+  minis.forEach((m) => m.b.addEventListener("click", () => elegir(m, true)));
+  elegir(minis[0], false);
+})();
+</script>
+</body>
+</html>

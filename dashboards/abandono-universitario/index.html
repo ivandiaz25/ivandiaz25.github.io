@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard de abandono universitario · Portugal</title>
+<script src="../../assets/vendor/plotly-cartesian-2.35.2.min.js"></script>
+<script src="datos.js"></script>
+<script src="datos_modelo.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#191919; --ink2:#5f6670; --line:#e3e6ea;
+    --blue:#0f5560; --orange:#e8590c;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink)}
+  header{padding:28px 32px 8px;max-width:1280px;margin:0 auto}
+  header p.eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  header h1{margin:0;font-size:24px;font-weight:650}
+  header p.sub{margin:6px 0 0;color:var(--ink2);font-size:14px;max-width:860px;line-height:1.5;text-align:justify}
+  main{max-width:1280px;margin:0 auto;padding:12px 32px 40px}
+  .filters{display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin:12px 0 18px}
+  .filters label{display:flex;flex-direction:column;font-size:12px;color:var(--ink2);gap:4px}
+  select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:170px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .label{font-size:12px;color:var(--ink2)}
+  .kpi .value{font-size:26px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi .note{font-size:12px;color:var(--ink2);margin-top:2px}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 6px}
+  .card h2{font-size:14px;margin:0 0 2px;font-weight:650}
+  .card p{font-size:12px;color:var(--ink2);margin:0 0 4px}
+  .chart{height:320px}
+  .tall{height:680px}
+  details{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  summary{cursor:pointer;font-size:14px;font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px;font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  footer{max-width:1280px;margin:0 auto;padding:0 32px 32px;font-size:12px;color:var(--ink2);line-height:1.6}
+  a{color:var(--blue)}
+  .modelo{margin-top:28px}
+  .modelo h2.sec{font-size:19px;margin:0 0 4px;font-weight:650}
+  .modelo p.sec{margin:0 0 14px;color:var(--ink2);font-size:14px;max-width:900px;line-height:1.55;text-align:justify}
+  .kpis.m{grid-template-columns:repeat(4,1fr)}
+  .kpi.dest{border-color:var(--blue);background:#f1f7f7}
+  .impacto{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:14px 18px;margin-top:16px}
+  .impacto h3{margin:0 0 6px;font-size:15px}
+  .impacto ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--ink)}
+  .impacto li{text-align:justify}
+  @media (max-width:900px){.kpis,.kpis.m{grid-template-columns:repeat(2,1fr)}.grid,.grid2{grid-template-columns:1fr}.tall{height:560px}header,main,footer{padding-left:16px;padding-right:16px}}
+</style>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Dashboard interactivo de abandono universitario por materias aprobadas, carrera, edad y beca, con los resultados del modelo de clasificación.">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<link rel="canonical" href="https://ivandiaz25.github.io/dashboards/abandono-universitario/index.html">
+<link rel="stylesheet" href="../../assets/css/herramientas.css">
+</head>
+<body>
+<nav class="barra-sitio" aria-label="Portafolio"><div><a class="marca" href="../../index.html">César Ávila</a><span><a href="../../proyectos/abandono-universitario.html">Ver el caso</a><a href="../../apps/abandono-universitario/index.html">Simulador</a><a href="../../index.html#proyectos">Proyectos</a></span></div></nav>
+<header>
+  <p class="eyebrow">Educación superior · Universidad de Portugal · Ingresos de 2008 a 2018</p>
+  <h1>Abandono universitario: quién se va y cuándo se puede saber</h1>
+  <p class="sub">El tablero muestra qué porcentaje de estudiantes abandona según su primer semestre, su carrera, su edad y si tiene beca. Al final, el <a href="#tModelo">modelo de clasificación</a> estima el riesgo de cada estudiante y muestra cuántos abandonos detecta.</p>
+</header>
+<main>
+  <div class="filters">
+    <label>Carrera<select id="fCarrera"></select></label>
+    <label>Edad al matricularse<select id="fEdad"></select></label>
+    <label>Beca<select id="fBeca"><option value="">Todos</option><option value="1">Con beca</option><option value="0">Sin beca</option></select></label>
+    <label>Jornada<select id="fJornada"><option value="">Todas</option><option>Diurna</option><option>Nocturna</option></select></label>
+  </div>
+  <section class="kpis" aria-label="Indicadores principales">
+    <div class="kpi"><div class="label">Estudiantes</div><div class="value" id="kN">–</div><div class="note" id="kSit"></div></div>
+    <div class="kpi"><div class="label">Tasa de abandono</div><div class="value" id="kTasa">–</div><div class="note">de quienes abandonaron o se graduaron</div></div>
+    <div class="kpi"><div class="label">Materias aprobadas</div><div class="value" id="kApr">–</div><div class="note">de las inscritas en el primer semestre</div></div>
+    <div class="kpi"><div class="label">Nota promedio</div><div class="value" id="kNota">–</div><div class="note">primer semestre, escala de 0 a 20</div></div>
+    <div class="kpi"><div class="label">Con beca</div><div class="value" id="kBeca">–</div><div class="note">de los estudiantes filtrados</div></div>
+  </section>
+  <div class="grid">
+    <div>
+      <div class="card"><h2>Abandono según las materias aprobadas en el primer semestre</h2><p>Porcentaje que abandonó en cada grupo; la línea punteada es el promedio. Es la señal más fuerte de toda la base.</p><div id="cApr" class="chart"></div></div>
+      <div class="card" style="margin-top:16px"><h2>Nota promedio del primer semestre</h2><p>Naranja: abandonaron. Azul: se graduaron. Solo estudiantes que aprobaron al menos una materia.</p><div id="cNota" class="chart"></div></div>
+    </div>
+    <div class="card"><h2>Tasa de abandono por carrera</h2><p>Carreras con al menos 10 estudiantes con los filtros actuales. La carrera seleccionada aparece resaltada.</p><div id="cCarrera" class="tall"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Tasa de abandono por edad al matricularse</h2><p>Quienes empiezan la carrera después de los 22 años abandonan mucho más.</p><div id="cEdad" class="chart"></div></div>
+    <div class="card"><h2>Tasa de abandono con y sin beca</h2><p>Los becarios abandonan mucho menos. Es una relación, no una prueba de que la beca sea la causa.</p><div id="cBeca" class="chart"></div></div>
+  </div>
+  <details>
+    <summary>Ver las carreras en tabla</summary>
+    <table id="tabla"><thead><tr><th>Carrera</th><th>Estudiantes</th><th>Abandonaron</th><th>Se graduaron</th><th>Siguen matriculados</th><th>Tasa de abandono</th></tr></thead><tbody></tbody></table>
+  </details>
+
+  <section class="modelo" aria-labelledby="tModelo">
+    <h2 class="sec" id="tModelo">Modelo de clasificación: quién está en riesgo</h2>
+    <p class="sec">Variable objetivo: si el estudiante abandonó o se graduó. Se compararon cinco modelos con validación cruzada de cinco pliegues sobre el 80 % de los estudiantes; el 20 % restante se reservó como prueba. Las cifras de este panel son de esos estudiantes de prueba. El filtro de carrera también se aplica al gráfico de la derecha.</p>
+    <div class="kpis m">
+      <div class="kpi dest"><div class="label">Modelo elegido (de 5 comparados)</div><div class="value" id="mNombre">–</div><div class="note" id="mAuc"></div></div>
+      <div class="kpi"><div class="label">Aciertos (accuracy)</div><div class="value" id="mAcc">–</div><div class="note" id="mAccN"></div></div>
+      <div class="kpi"><div class="label">Abandonos detectados (recall)</div><div class="value" id="mRec">–</div><div class="note" id="mRecN"></div></div>
+      <div class="kpi"><div class="label">Alertas correctas (precisión)</div><div class="value" id="mPre">–</div><div class="note" id="mPreN"></div></div>
+    </div>
+    <div class="grid2" style="margin-top:0">
+      <div class="card"><h2>ROC-AUC de los cinco modelos</h2><p>Qué tan bien ordena cada modelo a los estudiantes de más a menos riesgo (0,5 = azar, 1 = perfecto). Pase el cursor para ver las demás métricas.</p><div id="cModelos" class="chart"></div></div>
+      <div class="card"><h2>Riesgo estimado frente a lo que pasó</h2><p id="pRiesgo"></p><div id="cRiesgo" class="chart"></div></div>
+    </div>
+    <div class="impacto"><h3>Impacto para la universidad</h3><ul id="mImpacto"></ul></div>
+  </section>
+</main>
+<script>
+const E = window.ESTUDIANTES.map(r => ({c:r[0], s:r[1], e:r[2], b:r[3], i:r[4], a:r[5], n:r[6], g:r[7], j:r[8]}));   // s: 0 abandonó, 1 sigue, 2 se graduó
+const $ = id => document.getElementById(id);
+const fmt = (v, d=0) => Number.isFinite(v) ? v.toLocaleString("es-CO", {minimumFractionDigits:d, maximumFractionDigits:d}) : "–";
+const pc = (v, d=0) => Number.isFinite(v) ? fmt(100 * v, d) + " %" : "–";
+const media = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
+const tasa = R => { const d = R.filter(r => r.s !== 1); return {n:d.length, t: d.length ? d.filter(r => r.s === 0).length / d.length : NaN}; };
+const EDADES = [["17 a 19", 0, 19], ["20 a 22", 20, 22], ["23 a 30", 23, 30], ["Más de 30", 31, 99]];
+const APROB = [["0", 0, 0], ["1 a 2", 1, 2], ["3 a 4", 3, 4], ["5", 5, 5], ["6 o más", 6, 99]];
+const carreras = [...new Set(E.map(r => r.c))].sort((a, b) => a.localeCompare(b, "es"));
+$("fCarrera").innerHTML = '<option value="">Todas las carreras</option>' + carreras.map(c => `<option>${c}</option>`).join("");
+$("fEdad").innerHTML = '<option value="">Todas</option>' + EDADES.map((x, i) => `<option value="${i}">${x[0]}</option>`).join("");
+const AZUL = "#0f5560", CLARO = "#7fb0b5", NARANJA = "#e8590c";
+const base = () => ({margin:{l:48,r:16,t:16,b:40}, separators:",.", paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)",
+  font:{family:"Plex Sans, Segoe UI, system-ui, sans-serif", size:12, color:"#5f6670"},
+  xaxis:{gridcolor:"#eef0f2", zeroline:false, linecolor:"#e3e6ea"}, yaxis:{gridcolor:"#eef0f2", zeroline:false, linecolor:"#e3e6ea"},
+  hoverlabel:{bgcolor:"#191919", bordercolor:"#191919", font:{color:"#fff", size:12}}, showlegend:false});
+const config = {displayModeBar:false, responsive:true};
+
+function filtrar(conCarrera = true){
+  const c = $("fCarrera").value, e = $("fEdad").value, b = $("fBeca").value, j = $("fJornada").value;
+  return E.filter(r => (!conCarrera || !c || r.c === c) && (e === "" || (r.e >= EDADES[e][1] && r.e <= EDADES[e][2])) && (b === "" || r.b === +b) && (!j || r.j === j));
+}
+function barras(id, grupos, total, titulo){
+  const x = grupos.map(g => g[0]), t = grupos.map(g => tasa(g[1]));
+  Plotly.react(id, [{x, y:t.map(v => v.n ? 100 * v.t : 0), type:"bar", width:0.6, marker:{color:t.map(v => v.t > total ? NARANJA : CLARO)}, text:t.map(v => v.n ? pc(v.t) : ""),
+    textposition:"outside", cliponaxis:false, customdata:t.map(v => fmt(v.n)), hovertemplate:"<b>%{x}</b><br>Abandono: %{y:.0f} %<br>%{customdata} estudiantes con desenlace<extra></extra>"}],
+    (() => { const L = base(); L.xaxis.type = "category"; L.xaxis.title = {text:titulo, font:{size:12}}; L.yaxis.range = [0, 112]; L.yaxis.ticksuffix = " %"; L.yaxis.tickvals = [0,25,50,75,100]; L.yaxis.ticktext = ["0 %","25 %","50 %","75 %","100 %"];
+      if (Number.isFinite(total)) { L.shapes = [{type:"line", xref:"paper", x0:0, x1:1, y0:100 * total, y1:100 * total, line:{color:"#8a979d", width:1.2, dash:"dot"}, layer:"below"}]; } return L; })(), config);
+}
+function render(){
+  const R = filtrar(), A = R.filter(r => r.i > 0), T = tasa(R), sel = $("fCarrera").value;
+  const n = s => R.filter(r => r.s === s).length;
+  $("kN").textContent = fmt(R.length); $("kSit").textContent = `${fmt(n(0))} abandonaron, ${fmt(n(2))} se graduaron, ${fmt(n(1))} siguen`;
+  $("kTasa").textContent = pc(T.t); $("kApr").textContent = pc(media(A.map(r => r.a / r.i)));
+  $("kNota").textContent = fmt(media(A.filter(r => r.a > 0).map(r => r.n)), 1); $("kBeca").textContent = pc(media(R.map(r => r.b)));
+  barras("cApr", APROB.map(([k, lo, hi]) => [k, A.filter(r => r.a >= lo && r.a <= hi)]), T.t, "Materias aprobadas");
+  barras("cEdad", EDADES.map(([k, lo, hi]) => [k, R.filter(r => r.e >= lo && r.e <= hi)]), T.t, "Años");
+  barras("cBeca", [["Con beca", R.filter(r => r.b === 1)], ["Sin beca", R.filter(r => r.b === 0)]], T.t, "");
+  const N = A.filter(r => r.a > 0), h = (s, nombre, color) => ({x:N.filter(r => r.s === s).map(r => r.n), type:"histogram", name:nombre, histnorm:"percent", opacity:0.62, xbins:{start:10, end:19, size:0.5},
+    marker:{color}, hovertemplate:nombre + "<br>Nota %{x}<br>%{y:.0f} % del grupo<extra></extra>"});
+  Plotly.react("cNota", [h(2, "Se graduó", AZUL), h(0, "Abandonó", NARANJA)], (() => { const L = base(); L.barmode = "overlay"; L.xaxis.title = {text:"Nota promedio (0 a 20)", font:{size:12}};
+    L.yaxis.ticksuffix = " %"; L.showlegend = true; L.legend = {orientation:"h", y:1.12, x:0}; return L; })(), config);
+  const C = carreras.map(c => ({c, ...tasa(filtrar(false).filter(r => r.c === c))})).filter(d => d.n >= 10).sort((a, b) => a.t - b.t);
+  Plotly.react("cCarrera", [{y:C.map(d => d.c), x:C.map(d => 100 * d.t), type:"bar", orientation:"h", marker:{color:C.map(d => sel ? (d.c === sel ? AZUL : "#cfdcde") : CLARO)}, text:C.map(d => pc(d.t)),
+    textposition:"outside", cliponaxis:false, customdata:C.map(d => fmt(d.n)), hovertemplate:"<b>%{y}</b><br>Abandono: %{x:.0f} %<br>%{customdata} estudiantes con desenlace<extra></extra>"}],
+    (() => { const L = base(); L.margin = {l:165,r:48,t:4,b:36}; L.xaxis.range = [0, 100]; L.xaxis.ticksuffix = " %"; L.yaxis.type = "category"; return L; })(), config);
+  $("tabla").querySelector("tbody").innerHTML = carreras.map(c => { const Q = R.filter(r => r.c === c), k = s => Q.filter(r => r.s === s).length; return [c, Q.length, k(0), k(2), k(1), tasa(Q).t]; })
+    .filter(f => f[1]).sort((a, b) => b[1] - a[1]).map(f => `<tr><td>${f[0]}</td>${f.slice(1, 5).map(v => `<td>${fmt(v)}</td>`).join("")}<td>${pc(f[5])}</td></tr>`).join("");
+  renderModelo();
+}
+function renderModelo(){
+  const M = window.MODELO, U = M.tutorias, s = M.comparacion.find(r => r.modelo === M.elegido), c = $("fCarrera").value;
+  $("mNombre").textContent = M.elegido; $("mAuc").textContent = `ROC-AUC ${fmt(s.prueba_roc_auc, 2)} · F1 ${pc(s.prueba_f1)}`;
+  $("mAcc").textContent = pc(s.prueba_accuracy); $("mAccN").textContent = `${fmt(U.vp + U.vn)} de ${fmt(U.estudiantes)} estudiantes`;
+  $("mRec").textContent = pc(s.prueba_recall); $("mRecN").textContent = `${fmt(U.vp)} de los ${fmt(U.abandonos)} que abandonaron`;
+  $("mPre").textContent = pc(s.prueba_precision); $("mPreN").textContent = `${fmt(U.vp)} de ${fmt(U.alertas)} alertas`;
+  const O = [...M.comparacion].reverse();
+  Plotly.react("cModelos", [{y:O.map(r => r.modelo), x:O.map(r => r.prueba_roc_auc), type:"bar", orientation:"h", marker:{color:O.map(r => r.modelo === M.elegido ? AZUL : CLARO)},
+    text:O.map(r => fmt(r.prueba_roc_auc, 3)), textposition:"outside", cliponaxis:false,
+    customdata:O.map(r => [pc(r.prueba_accuracy), pc(r.prueba_precision), pc(r.prueba_recall), pc(r.prueba_f1)]),
+    hovertemplate:"<b>%{y}</b><br>ROC-AUC: %{x:.3f}<br>Accuracy: %{customdata[0]}<br>Precisión: %{customdata[1]}<br>Recall: %{customdata[2]}<br>F1: %{customdata[3]}<extra></extra>"}],
+    (() => { const L = base(); L.margin = {l:140,r:48,t:8,b:28}; L.xaxis.range = [0.5, 1]; L.xaxis.tickformat = ".1f"; L.yaxis.type = "category"; return L; })(), config);
+  const Q = M.prueba.filter(r => !c || r.c === c), h = (y, nombre, color) => ({x:Q.filter(r => r.y === y).map(r => 100 * r.p), type:"histogram", name:nombre, marker:{color}, xbins:{start:0, end:100.01, size:10},
+    hovertemplate:nombre + "<br>Riesgo %{x} %<br>%{y} estudiantes<extra></extra>"});
+  $("pRiesgo").textContent = `${fmt(Q.length)} estudiantes de prueba${c ? " de " + c : ""}. A la derecha de la línea punteada el modelo da la alerta.`;
+  Plotly.react("cRiesgo", [h(0, "Se graduó", AZUL), h(1, "Abandonó", NARANJA)], (() => { const L = base(); L.barmode = "stack"; L.xaxis.range = [0, 100]; L.xaxis.ticksuffix = " %"; L.xaxis.title = {text:"Riesgo estimado", font:{size:12}};
+    L.yaxis.title = {text:"Estudiantes", font:{size:12}}; L.margin.l = 56; L.showlegend = true; L.legend = {orientation:"h", y:1.14, x:0};
+    L.shapes = [{type:"line", x0:100 * M.umbral, x1:100 * M.umbral, yref:"paper", y0:0, y1:1, line:{color:"#191919", width:1.4, dash:"dash"}}]; return L; })(), config);
+  const K = U.capacidad[2];
+  $("mImpacto").innerHTML = [
+    `Alerta temprana: al terminar el primer semestre, el modelo detecta ${fmt(U.vp)} de los ${fmt(U.abandonos)} abandonos. ${fmt(U.fn)} se le escapan y ${fmt(U.fp)} alertas son de estudiantes que sí se graduaron.`,
+    `Cupo limitado: si solo se puede acompañar al 30 % de los estudiantes, empezar por los de mayor riesgo cubre el ${fmt(K.detectados_pct)} % de los abandonos. Eligiendo al azar se cubriría el 30 %.`,
+    `Lo que más pesa es la proporción de materias aprobadas; después, la nota promedio, la carrera, la edad y la beca.`
+  ].map(t => `<li>${t}</li>`).join("");
+}
+["fCarrera","fEdad","fBeca","fJornada"].forEach(id => $(id).addEventListener("change", render));
+render();
+</script>
+</body>
+</html>

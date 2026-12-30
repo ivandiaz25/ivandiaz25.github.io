@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasación de viviendas en Ames · César Ávila</title>
+<meta name="description" content="El modelo explica el 93,9 % de la variación del precio de las viviendas, con un error medio de 11.956 USD (7,6 %). El 79 % de sus estimaciones queda a ±10 % del precio real.">
+<meta name="author" content="César Iván Ávila Díaz">
+<meta name="theme-color" content="#0f5560">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<link rel="canonical" href="https://ivandiaz25.github.io/proyectos/valoracion-viviendas.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://ivandiaz25.github.io/proyectos/valoracion-viviendas.html">
+<meta property="og:title" content="Tasación de viviendas en Ames · César Ávila">
+<meta property="og:description" content="El modelo explica el 93,9 % de la variación del precio de las viviendas, con un error medio de 11.956 USD (7,6 %). El 79 % de sus estimaciones queda a ±10 % del precio real.">
+<meta property="og:image" content="https://ivandiaz25.github.io/assets/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">César Ávila<span>Análisis y ciencia de datos</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#experiencia">Experiencia</a>
+      <a href="../index.html#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://github.com/ivandiaz25" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="case-head" style="--ancho:14.56">
+    <div class="wrap">
+      <p class="crumb"><a href="../index.html#proyectos">Proyectos</a> / Mercado inmobiliario · Regresión</p>
+      <h1 class="titulo"><span>Cuánto vale una vivienda: tasación</span> <span>automática con machine learning</span></h1>
+      <p class="lede">Una inmobiliaria, un banco que otorga hipotecas o una oficina de tasación necesitan saber cuánto vale una vivienda antes de fijar su precio, aprobar un crédito o cobrar un impuesto. Se construyó un modelo de regresión que estima el precio de venta a partir del tamaño, la calidad, la antigüedad, el barrio y el equipamiento, y un dashboard para analizar qué mueve los precios del mercado.</p>
+      <div class="links">
+          <a class="btn btn-solid" href="../apps/tasador-viviendas/index.html">Probar el simulador</a>
+          <a class="btn btn-line" href="../dashboards/viviendas/index.html">Abrir el dashboard</a>
+          <a class="btn btn-line" href="https://github.com/ivandiaz25/valoracion-viviendas-ames" rel="noopener">Ver código y notebook</a>
+      </div>
+      <dl class="figures">
+        <div><dt>R² 0,939</dt><dd>en 585 viviendas de prueba (R² ajustado 0,901), con 7 modelos comparados</dd></div>
+        <div><dt>7,6 %</dt><dd>de error medio (MAPE): 11.956 USD por vivienda; 8.072 USD en la vivienda típica</dd></div>
+        <div><dt>79 %</dt><dd>de las estimaciones a ±10 % del precio real; solo el 4,8 % se aleja más del 20 %</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="en-resumen" aria-label="En resumen">
+      <div><h2>Problema</h2><p>Una tasación profesional toma días y cuesta dinero. Sin una referencia rápida y confiable, no se sabe si un precio de lista o un avalúo están dentro del mercado.</p></div>
+      <div><h2>Qué se implementó</h2><p>Análisis exploratorio, preparación con pipelines sin fuga de información y siete modelos de regresión con búsqueda de hiperparámetros y validación cruzada. Variable objetivo: precio de venta en dólares. Dashboard interactivo en Plotly.</p></div>
+      <div><h2>Resultado</h2><p>Elastic Net: R² de 0,939, R² ajustado de 0,901, MAE de 11.956 USD y MAPE de 7,6 % en 585 viviendas de prueba. Mantiene un R² de 0,930 al predecir las ventas de 2010 entrenando solo con años anteriores.</p></div>
+      <div><h2>Impacto</h2><p>Primera valoración en segundos, desde un simulador web, para el 79 % de las viviendas (error menor al 10 %) y una comparación con el precio pactado: el 4,8 % que difiere más del 20 % queda marcado para revisión manual.</p></div>
+    </section>
+    <div class="datos-fuente">
+      <p><strong>Datos.</strong> 2.930 ventas de vivienda en Ames (Iowa, EE. UU.) entre 2006 y 2010, con 80 variables de tamaño, calidad, materiales, barrio y condiciones de la venta.</p>
+      <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>SHAP</li><li>SciPy</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>Jupyter</li><li>JavaScript</li></ul>
+    </div>
+
+    <div class="caso">
+      <div>
+        <ol class="steps">
+      <li class="step ancho" id="paso-1">
+        <p class="n">Paso 1 de 11</p>
+        <h2>Qué mueve el precio</h2>
+        <p>El precio crece con el área habitable y, a igual área, sube con la calidad de construcción, que tiene un efecto casi exponencial. El barrio también pesa: el más caro (Stone Brook) cuesta 3,7 veces el más barato (Meadow Village). Las variables más asociadas con el precio son calidad × área habitable (correlación de Spearman 0,86), calidad general (0,81) y área total (0,81). Todo el análisis exploratorio se hizo con el 80 % de entrenamiento, para que la prueba siguiera siendo información nueva.</p>
+        <figure><a href="../assets/img/valoracion-viviendas/04_relaciones_precio.png" title="Ampliar la imagen"><img src="../assets/img/valoracion-viviendas/04_relaciones_precio.png" alt="Qué mueve el precio" loading="lazy" width="1950" height="720"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-2">
+        <p class="n">Paso 2 de 11</p>
+        <h2>Preparación sin fuga de información</h2>
+        <p>El precio es asimétrico (1,66) y su logaritmo queda casi simétrico (0,02): se modela <code>log(precio)</code> para que los errores sean relativos, y las métricas se devuelven a dólares. Los vacíos casi siempre significan <em>no tiene</em> (sin piscina, sin garaje) y se reemplazan por «Ninguno» o 0; solo el frente del lote se imputa, con la mediana del entrenamiento.</p>
+        <p>Se crearon 14 variables nuevas (área total, baños totales, edad al vender, calidad × área, entre otras) y se eliminaron tres variables redundantes por VIF y cinco casi constantes. La imputación, el escalado y el one-hot van dentro de un <code>Pipeline</code>, así que se ajustan en cada pliegue sin ver los datos de validación.</p>
+        <figure><a href="../assets/img/valoracion-viviendas/01_distribucion_precio.png" title="Ampliar la imagen"><img src="../assets/img/valoracion-viviendas/01_distribucion_precio.png" alt="Preparación sin fuga de información" loading="lazy" width="1650" height="660"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-3">
+        <p class="n">Paso 3 de 11</p>
+        <h2>Dashboard de análisis</h2>
+        <p>El tablero filtra por barrio, tipo de vivienda, calidad mínima y año de construcción, y muestra el precio mediano, el precio por m², la relación entre área y precio, la distribución de precios, el precio por barrio y por calidad, y la evolución por año. Al final incluye el panel del modelo: comparación de los siete modelos y precio estimado frente a precio real en las ventas de prueba.</p>
+        <figure><a href="../dashboards/viviendas/index.html" title="Abrir la herramienta"><img src="../assets/img/valoracion-viviendas/dashboard_viviendas.png" alt="Dashboard de análisis" loading="lazy" width="1280" height="1140"></a></figure>
+        <div class="links">          <a class="btn btn-solid" href="../dashboards/viviendas/index.html">Abrir el dashboard</a></div>
+      </li>
+      <li class="step ancho" id="paso-4">
+        <p class="n">Paso 4 de 11</p>
+        <h2>Siete modelos de regresión</h2>
+        <p>Variable objetivo: <strong>precio de venta</strong> de la vivienda en dólares (mediana de 160.000 USD). Se separó el 20 % de las ventas (585) como prueba final, estratificada por deciles de precio. Con el resto, cada modelo buscó sus hiperparámetros con <code>GridSearchCV</code> o <code>RandomizedSearchCV</code> y validación cruzada de cinco pliegues, y se eligió el de menor error en validación. La prueba se usó una sola vez, al final.</p>
+        <p>Los modelos lineales regularizados y el boosting quedan prácticamente empatados (R² de prueba entre 0,934 y 0,939); random forest es el más débil (0,918). Un bootstrap pareado (1.000 remuestreos) confirma que solo random forest es peor de verdad: 2.879 USD más de RMSE. Se eligió <strong>Elastic Net</strong>, que tuvo el menor error en validación cruzada.</p>
+        
+        <div class="tabla-modelos"><table><thead><tr><th>Modelo</th><th>R²</th><th>R² ajustado</th><th>MAE (USD)</th><th>MSE (× 10⁸ USD²)</th><th>RMSE (USD)</th><th>MAPE</th><th>R² validación cruzada</th></tr></thead><tbody>
+<tr><td>Elastic Net (elegido)</td><td>0,939</td><td>0,901</td><td>11.956</td><td>3,43</td><td>18.512</td><td>7,6 %</td><td>0,944</td></tr>
+<tr><td>Ridge</td><td>0,938</td><td>0,900</td><td>11.970</td><td>3,46</td><td>18.606</td><td>7,6 %</td><td>0,944</td></tr>
+<tr><td>LightGBM</td><td>0,934</td><td>0,894</td><td>12.166</td><td>3,70</td><td>19.225</td><td>7,6 %</td><td>0,945</td></tr>
+<tr><td>Lasso</td><td>0,939</td><td>0,901</td><td>11.996</td><td>3,45</td><td>18.571</td><td>7,7 %</td><td>0,944</td></tr>
+<tr><td>Gradient boosting</td><td>0,934</td><td>0,894</td><td>12.034</td><td>3,70</td><td>19.229</td><td>7,7 %</td><td>0,943</td></tr>
+<tr><td>Regresión lineal</td><td>0,939</td><td>0,902</td><td>11.978</td><td>3,41</td><td>18.466</td><td>7,7 %</td><td>0,938</td></tr>
+<tr><td>Random forest</td><td>0,918</td><td>0,868</td><td>13.291</td><td>4,59</td><td>21.420</td><td>8,7 %</td><td>0,919</td></tr>
+</tbody></table><p class="guia"><strong>Cómo leer las métricas</strong> (585 viviendas de prueba; ordenadas por error en validación cruzada, el criterio de elección). R²: qué parte de la variación del precio explica el modelo (0 = no mejor que predecir siempre el promedio, 1 = perfecto). R² ajustado: el R² penalizado por el número de variables (aquí 222 columnas). MAE: en promedio, por cuántos dólares se equivoca la estimación. MSE: promedio de los errores al cuadrado; castiga mucho los errores grandes. RMSE: raíz del MSE, en dólares. MAPE: error en porcentaje del precio real. R² validación cruzada: el R² medido dentro del entrenamiento, con predicciones fuera de pliegue, en la misma validación que se usó para elegir el modelo.</p></div>
+      </li>
+      <li class="step" id="paso-5">
+        <p class="n">Paso 5 de 11</p>
+        <h2>Generaliza, no memoriza</h2>
+        <p>Elastic Net tiene un R² de 0,953 al entrenar, 0,944 en validación cruzada y 0,939 en prueba: la brecha es mínima. Lo mismo pasa con el error: MAE de 11.886 USD en entrenamiento, 12.853 en validación cruzada y 11.956 en prueba, y MAPE de 7,0 %, 7,7 % y 7,6 %. Random forest y LightGBM superan 0,98 al entrenar, pero no predicen mejor en viviendas nuevas. Como prueba adicional, se entrenó con 2006-2009 y se predijeron las 341 ventas de 2010: el R² fue de 0,930, así que el modelo sigue funcionando un año después.</p>
+        <figure><a href="../assets/img/valoracion-viviendas/08_generalizacion.png" title="Ampliar la imagen"><img src="../assets/img/valoracion-viviendas/08_generalizacion.png" alt="Generaliza, no memoriza" loading="lazy" width="1500" height="780"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-6">
+        <p class="n">Paso 6 de 11</p>
+        <h2>Estimado frente a real</h2>
+        <p>El 79 % de las estimaciones queda a ±10 % del precio real y el error mediano es de 8.072 USD (4,8 %). Solo 28 ventas (4,8 %) se alejan más del 20 %: 20 se vendieron muy por debajo de lo estimado y 8 muy por encima, casos como remates o ventas entre familiares.</p>
+        <figure><a href="../assets/img/valoracion-viviendas/09_real_vs_predicho.png" title="Ampliar la imagen"><img src="../assets/img/valoracion-viviendas/09_real_vs_predicho.png" alt="Estimado frente a real" loading="lazy" width="1170" height="900"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-7">
+        <p class="n">Paso 7 de 11</p>
+        <h2>Residuos y supuestos</h2>
+        <p>Los residuos están centrados en cero y, frente al precio estimado, no muestran tendencia ni forma de embudo marcada: el modelo no sobrestima ni subestima de forma sistemática un rango de precios. Como Elastic Net es un modelo lineal, se revisaron sus supuestos con los residuos de validación cruzada: hay independencia (Durbin-Watson 1,97), pero las colas son más pesadas que una normal (curtosis en exceso 13,6; Shapiro-Wilk p &lt; 0,001) y hay heterocedasticidad leve (Breusch-Pagan p &lt; 0,001).</p>
+        <p>Para estimar precios esto no invalida el modelo, porque el error se mide directamente en viviendas nuevas; sí indica que los intervalos de confianza clásicos de los coeficientes no deben tomarse al pie de la letra. Los modelos de árboles no asumen nada de esto, y aun así no predijeron mejor.</p>
+        <figure><a href="../assets/img/valoracion-viviendas/10_residuos.png" title="Ampliar la imagen"><img src="../assets/img/valoracion-viviendas/10_residuos.png" alt="Residuos y supuestos" loading="lazy" width="1800" height="690"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-8">
+        <p class="n">Paso 8 de 11</p>
+        <h2>Dónde se equivoca más</h2>
+        <p>El error se concentra en el 20 % de viviendas más baratas (MAPE de 13,5 %, frente a 5,6–6,7 % en el resto): en casas de 100.000 USD, unos miles de dólares pesan mucho en porcentaje y hay más ventas atípicas. Por barrio, los de mayor error son Old Town (17,7 %) e Iowa DOT y ferrocarril (14,8 %). En esos segmentos conviene combinar la estimación con revisión manual.</p>
+        <figure><a href="../assets/img/valoracion-viviendas/11_error_por_segmento.png" title="Ampliar la imagen"><img src="../assets/img/valoracion-viviendas/11_error_por_segmento.png" alt="Dónde se equivoca más" loading="lazy" width="1320" height="690"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-9">
+        <p class="n">Paso 9 de 11</p>
+        <h2>Coeficientes e importancia por permutación</h2>
+        <p>Los coeficientes del Lasso se leen como el cambio porcentual del precio, manteniendo lo demás constante. El Lasso dejó 121 de 222 columnas con efecto. A igual tamaño y calidad, Crawford y Stone Brook suben el precio, y Meadow Village, la zonificación comercial y las ventas anormales (remates, embargos) lo bajan.</p>
+        <p>La importancia por permutación mide cuánto empeora el error en la prueba al desordenar cada variable. El área habitable es, por lejos, la más importante, seguida de la calidad general, el estado de conservación, la edad al vender y el área del lote.</p>
+        <figure><a href="../assets/img/valoracion-viviendas/12_coeficientes_lasso.png" title="Ampliar la imagen"><img src="../assets/img/valoracion-viviendas/12_coeficientes_lasso.png" alt="Coeficientes e importancia por permutación" loading="lazy" width="1290" height="810"></a></figure>
+        
+      </li>
+      <li class="step ancho" id="paso-10">
+        <p class="n">Paso 10 de 11</p>
+        <h2>Qué explica el precio</h2>
+        <p>SHAP mide cuánto aporta cada variable a la estimación de cada vivienda. El área habitable es la más influyente (mueve en promedio ±7,8 % el precio estimado), seguida de la calidad general y el estado de conservación; después vienen el área total, la edad, el área del lote y el sótano terminado. Coincide con la importancia por permutación.</p>
+        <p>Las tres herramientas cuentan la misma historia, que es la lógica de un tasador: tamaño y calidad primero, luego conservación, antigüedad y barrio. Eso da confianza en que el modelo aprendió el mercado y no una casualidad de los datos.</p>
+        <figure><a href="../assets/img/valoracion-viviendas/14_shap.png" title="Ampliar la imagen"><img src="../assets/img/valoracion-viviendas/14_shap.png" alt="Qué explica el precio" loading="lazy" width="1800" height="780"></a></figure>
+        
+      </li>
+      <li class="step" id="paso-11">
+        <p class="n">Paso 11 de 11</p>
+        <h2>Del modelo a una herramienta</h2>
+        <p>El modelo elegido se desplegó como un simulador web: se mueven el barrio, el área, la calidad, la antigüedad o el equipamiento y el precio estimado se actualiza al instante, con su rango probable y el efecto de cada característica frente a una vivienda típica.</p>
+        <p>Como Elastic Net es lineal, sus coeficientes y la preparación de datos se exportaron a JavaScript y el cálculo corre en el navegador, sin servidor. Un script verifica que la réplica da el mismo precio que el modelo de Python en las 585 viviendas de prueba (diferencia máxima de 10⁻¹⁴).</p>
+        <figure><a href="../apps/tasador-viviendas/index.html" title="Abrir la herramienta"><img src="../assets/img/valoracion-viviendas/simulador.png" alt="Del modelo a una herramienta" loading="lazy" width="1280" height="1060"></a></figure>
+        <div class="links">          <a class="btn btn-solid" href="../apps/tasador-viviendas/index.html">Probar el simulador</a></div>
+      </li>
+        </ol>
+
+        <section class="outcome" id="conclusiones">
+          <h2>Conclusiones</h2>
+          <ul class="conclusiones">
+          <li><strong>Modelo:</strong> Elastic Net fue el elegido entre siete modelos por su menor error en validación cruzada, con R² de 0,939 (ajustado 0,901), MAE de 11.956 USD y MAPE de 7,6 % en la prueba.</li>
+          <li><strong>Lección de método:</strong> con una buena preparación de datos (logaritmo del precio, variables nuevas, control de multicolinealidad), un modelo lineal regularizado iguala al boosting y generaliza con menos brecha. Más complejo no es mejor.</li>
+          <li><strong>Qué mueve el precio:</strong> tamaño y calidad de construcción explican la mayor parte; el estado de conservación, la cocina, el sótano terminado y el barrio ajustan el valor.</li>
+          <li><strong>Decisión:</strong> usar el modelo como primera valoración para fijar precios de lista o validar avalúos, y enviar a revisión manual las viviendas baratas y aquellas cuyo precio difiere más del 20 % de lo estimado.</li>
+          <li><strong>Impacto:</strong> el 79 % de las viviendas recibe en segundos una estimación con error menor al 10 %; la revisión manual se concentra en el 4,8 % cuyo precio difiere más del 20 % de lo estimado.</li>
+          </ul>
+        </section>
+
+        <details class="tech" id="tecnico">
+          <summary>Detalles técnicos</summary>
+          <div class="tech-body">
+<h3>Datos y preparación</h3>
+<p>Fuente de los datos: base Ames Housing, de Dean De Cock, copia del paquete <a href="https://github.com/topepo/AmesHousing">AmesHousing</a>. Son 2.930 ventas y 82 columnas, sin duplicados. Se excluyeron las 5 viviendas de más de 4.000 pies² habitables (372 m²); quedan 2.925. Separación 80/20 estratificada por deciles de precio (2.340 y 585). Con el entrenamiento se eliminaron 5 variables casi constantes (una categoría con más del 99 %) y 3 redundantes por VIF (dos áreas que eran sumas exactas de otras y la condición del garaje, VIF 11,8). Quedan 84 variables (60 numéricas y 24 categóricas) y 222 columnas tras el one-hot, que agrupa las categorías con menos de 10 casos.</p>
+<h3>Modelos</h3>
+<p>Todos dentro de un <code>Pipeline</code> con imputación (mediana o moda), <code>StandardScaler</code> y <code>OneHotEncoder</code>. Ridge (alpha 21,5), Lasso (alpha 0,0003) y Elastic Net (alpha 0,0018, l1_ratio 0,1) con <code>GridSearchCV</code>; random forest (500 árboles, profundidad 20, 20 % de variables por división), gradient boosting (1.375 árboles, profundidad 3, tasa 0,04) y LightGBM (1.636 árboles, 10 hojas, tasa 0,025) con <code>RandomizedSearchCV</code>. Criterio: RMSE del logaritmo del precio en validación cruzada de cinco pliegues; Elastic Net obtuvo 0,1083 ± 0,0109.</p>
+<h3>Bootstrap y supuestos</h3>
+<p>Diferencia de RMSE con Elastic Net en prueba (IC 95 %, USD): regresión lineal [−563; 489], Ridge [−42; 225], Lasso [−64; 171], gradient boosting [−495; 1.801] y LightGBM [−474; 1.809] cruzan el cero (empate); random forest [1.121; 4.758] es peor. Residuos de validación cruzada: Durbin-Watson 1,97, curtosis en exceso 13,6, Shapiro-Wilk y Breusch-Pagan con p &lt; 0,001.</p>
+<h3>Limitaciones</h3>
+<p>Datos de una sola ciudad entre 2006 y 2010: antes de usar el modelo hoy hay que reentrenarlo con ventas recientes. El R² ajustado (0,901) es más bajo que el R² porque la prueba tiene 585 viviendas y el modelo recibe 222 columnas. El error es mayor en las viviendas más baratas y en algunos barrios antiguos.</p>
+</div>
+        </details>
+
+        <nav class="pager" aria-label="Otros proyectos">
+          <a href="vision-poza-fusion.html"><span>Proyecto anterior</span>Medición de la poza de fusión con redes neuronales</a>
+          <a href="abandono-universitario.html"><span>Siguiente proyecto</span>Detección temprana del abandono universitario</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="contact" id="contacto" aria-label="Contacto">
+  <div class="wrap">
+    <div class="channels">
+      <a href="mailto:ci.avila.diaz@gmail.com">ci.avila.diaz@gmail.com</a>
+      <a href="https://github.com/ivandiaz25" rel="noopener">github.com/ivandiaz25</a>
+    </div>
+  </div>
+</section>
+<footer class="base"><div class="wrap">© 2027 César Iván Ávila Díaz</div></footer>
+</body>
+</html>
